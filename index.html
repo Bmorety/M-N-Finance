@@ -96,7 +96,8 @@
     .network p { color: #dee6f0; margin-top: .8rem; font-size: 1rem; line-height: 1.55; }
     .partner-intro { align-items: end; }
     .partner-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 2.3rem; gap: clamp(1.5rem, 5vw, 4.5rem); }
-    .partner { border-top: 1px solid var(--line); padding-top: 1.3rem; }
+    .partner-portrait { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; margin-bottom: 1.15rem; }
+    .partner-portrait--bruno { filter: brightness(1.055) contrast(.965); }
     .partner .role { margin: .22rem 0 .65rem; color: var(--color-primary); font-weight: 600; font-size: .89rem; }
     .partner p { max-width: 34rem; }
     .footer { background: var(--color-surface-2); border-top: 1px solid var(--line); }
@@ -209,14 +210,16 @@
         </div>
         <div class="partner-list">
           <article class="partner">
+            <img class="partner-portrait partner-portrait--bruno" src="assets/bruno-morety.webp" alt="Bruno Morety" width="960" height="640" loading="lazy" decoding="async">
             <h3>Bruno Morety</h3>
             <p class="role">Strategy &amp; leadership</p>
             <p>Bruno translates financial analysis into commercial decisions and works with leadership teams to put them into practice.</p>
           </article>
           <article class="partner">
-            <h3>Nys</h3>
+            <img class="partner-portrait" src="assets/nicolas-nys.webp" alt="Nicolas Nys" width="960" height="640" loading="lazy" decoding="async">
+            <h3>Nicolas Nys</h3>
             <p class="role">Finance &amp; performance</p>
-            <p>Nys examines cash flow, costs and margins. He tests the assumptions behind each deal and identifies where performance can improve.</p>
+            <p>Nicolas examines cash flow, costs and margins. He tests the assumptions behind each deal and identifies where performance can improve.</p>
           </article>
         </div>
       </div>
