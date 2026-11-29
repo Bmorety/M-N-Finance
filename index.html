@@ -1,168 +1,52 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en-GB">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Morety &amp; Nys — Cash Control &amp; Profitability</title>
-  <meta name="description" content="Financial advisory for growing businesses. Cash flow control, working capital optimisation, and profitability analysis — without the overhead of a full finance team.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Morety &amp; Nys Partners | European Business Acquisitions</title>
+  <meta name="description" content="Morety &amp; Nys Partners seeks to acquire and develop established European manufacturers and specialist B2B businesses alongside private investors.">
+  <link rel="canonical" href="https://moretynys.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://moretynys.com/">
+  <meta property="og:site_name" content="Morety &amp; Nys Partners">
+  <meta property="og:title" content="Morety &amp; Nys Partners | European Business Acquisitions">
+  <meta property="og:description" content="Morety &amp; Nys Partners seeks to acquire and develop established European manufacturers and specialist B2B businesses alongside private investors.">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#ffffff">
   <style>
-    /* ─── TOKENS ─────────────────────────────────────────────────────── */
     :root {
-      --color-primary:    #0049D1;
-      --color-secondary:  #3B82F6;
-      --color-dark:       #0D1B2A;
-      --color-muted:      #64748B;
-      --color-bg:         #ffffff;
-      --color-white:      #ffffff;
-      --color-surface:    #E8EEFF;   /* deeper blue tint — pain section */
-      --color-surface-2:  #F2F6FF;   /* lighter blue tint — why section */
-
-      --gradient-text: linear-gradient(90deg, var(--color-primary), var(--color-secondary), var(--color-primary));
-      --gradient-diagonal: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
-
-      --font-main: 'DM Sans', sans-serif;
-
-      --space-xs:   0.5rem;
-      --space-sm:   1rem;
-      --space-md:   2rem;
-      --space-lg:   5rem;
-      --space-xl:   10rem;
-
-      --container-max: 75rem;
-      --container-pad: clamp(1.5rem, 5vw, 4rem);
-
-      --ease-smooth: cubic-bezier(0.19, 1, 0.22, 1);
-      --ease-sharp:  cubic-bezier(0.77, 0, 0.175, 1);
-
-      --nav-h: 70px;
+      --color-primary: #0049d1;
+      --color-dark: #0d1b2a;
+      --color-muted: #4c5c6f;
+      --color-bg: #fff;
+      --color-surface-2: #f2f6ff;
+      --line: #c9d4e5;
+      --font-main: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+      --container-max: 79rem;
+      --container-pad: clamp(1.25rem, 5vw, 4rem);
     }
 
-    /* ─── RESET ──────────────────────────────────────────────────────── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; }
-
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
     body {
-      font-family: var(--font-main);
-      font-size: 18px;
-      line-height: 1.6;
+      margin: 0;
       color: var(--color-dark);
-      background-color: var(--color-bg);
+      background: var(--color-bg);
+      font-family: var(--font-main);
       -webkit-font-smoothing: antialiased;
-      padding-top: var(--nav-h);
     }
+    h1, h2, h3, p, figure, ol { margin: 0; }
+    h1, h2, h3 { text-wrap: balance; }
+    h1, h2 { letter-spacing: -0.055em; line-height: 1.04; font-weight: 600; }
+    h2 { font-size: clamp(2.25rem, 4.3vw, 3.75rem); }
+    h3 { font-size: clamp(1.4rem, 2vw, 1.8rem); line-height: 1.15; letter-spacing: -0.04em; }
+    p { font-size: 1.0625rem; line-height: 1.65; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+    .skip-link { position: fixed; top: .75rem; left: .75rem; z-index: 10; padding: .75rem; background: white; transform: translateY(-180%); }
+    .skip-link:focus { transform: none; }
 
-    a {
-      color: var(--color-dark);
-      font-weight: 600;
-      text-decoration: underline;
-      transition: color 0.2s var(--ease-smooth);
-    }
-    a:hover { color: var(--color-primary); }
-    a:visited { color: var(--color-dark); }
-
-    img { max-width: 100%; display: block; }
-    ul { list-style: none; }
-
-    /* ─── TYPOGRAPHY ─────────────────────────────────────────────────── */
-    h1 {
-      font-family: var(--font-main);
-      font-size: clamp(40px, 5vw, 62px);
-      font-weight: 700;
-      line-height: 1.15em;
-      margin: 0;
-    }
-
-    .hero-static { color: var(--color-dark); }
-
-    .hero-rotating {
-      color: var(--color-primary);
-      display: block;
-      min-height: 1.15em;
-      white-space: nowrap;
-      transition: opacity 0.5s ease;
-    }
-    @media (max-width: 767px) {
-      .hero-rotating { white-space: normal; }
-    }
-    .hero-rotating.fade { opacity: 0; }
-
-    h2 {
-      font-family: var(--font-main);
-      font-size: clamp(34px, 5vw, 56px);
-      font-weight: 700;
-      line-height: 1.12em;
-      margin: 0;
-    }
-
-    h3 {
-      font-family: var(--font-main);
-      font-size: clamp(22px, 3vw, 32px);
-      font-weight: 600;
-      line-height: 1.3em;
-      margin: 0;
-    }
-
-    h4 {
-      font-family: var(--font-main);
-      font-size: 13px;
-      font-weight: 400;
-      line-height: 1.1em;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin: 0;
-    }
-
-    p {
-      font-size: 18px;
-      font-weight: 400;
-      line-height: 1.65em;
-      color: var(--color-dark);
-    }
-
-    .text-small {
-      font-size: 14px;
-      color: var(--color-muted);
-      line-height: 1.5em;
-    }
-
-    .label {
-      font-size: 12px;
-      font-weight: 400;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--color-muted);
-    }
-
-    /* ─── GRADIENT TEXT ──────────────────────────────────────────────── */
-    .gradient-text {
-      background-image: var(--gradient-text);
-      background-size: 200% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      color: transparent;
-      animation: shimmer 7s linear infinite;
-    }
-
-    @keyframes shimmer {
-      0%   { background-position: 0% center; }
-      100% { background-position: 200% center; }
-    }
-
-    .gradient-text-diagonal {
-      background-image: var(--gradient-diagonal);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    /* ─── CONTAINER ──────────────────────────────────────────────────── */
     .container {
       width: 100%;
       max-width: var(--container-max);
@@ -171,1178 +55,178 @@
       position: relative;
     }
 
-    .section {
-      margin-bottom: 0;
-    }
-
-    /* ─── NAV ────────────────────────────────────────────────────────── */
-    .nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: var(--nav-h);
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 var(--container-pad);
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      transition: box-shadow 0.3s var(--ease-smooth);
-    }
-
-    .nav.scrolled {
-      box-shadow: 0 2px 24px rgba(0, 73, 209, 0.08);
-    }
-
-    .nav-brand {
-      font-family: var(--font-main);
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--color-primary);
-      text-decoration: none;
-      letter-spacing: -0.01em;
-      transition: opacity 0.2s var(--ease-smooth);
-    }
-    .nav-brand:visited { color: var(--color-primary); }
-    .nav-brand:hover { opacity: 0.7; color: var(--color-primary); }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 2.5rem;
-    }
-
-    .nav-links a {
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      text-decoration: none;
-      color: var(--color-muted);
-      transition: color 0.2s var(--ease-smooth);
-    }
-    .nav-links a:hover { color: var(--color-primary); }
-    .nav-links a:visited { color: var(--color-muted); }
-
-    .nav-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: var(--color-primary) !important;
-      border: 1.5px solid var(--color-primary);
-      padding: 0.5rem 1.2rem;
-      text-decoration: none !important;
-      transition: background 0.25s var(--ease-smooth), color 0.25s var(--ease-smooth) !important;
-    }
-    .nav-cta:hover {
-      background: var(--color-primary) !important;
-      color: var(--color-white) !important;
-    }
-
-    /* ─── HERO ───────────────────────────────────────────────────────── */
-    #hero {
-      padding: clamp(3rem, 7vh, 5rem) 0 clamp(3rem, 6vh, 4.5rem);
-      min-height: calc(100vh - var(--nav-h));
-      display: flex;
-      align-items: center;
-    }
-
-    .hero-inner {
-      max-width: 860px;
-    }
-
-    .hero-eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .hero-eyebrow-line {
-      width: 32px;
-      height: 1px;
-      background: var(--color-primary);
-      flex-shrink: 0;
-    }
-
-    .hero-eyebrow-text {
-      font-size: 12px;
-      font-weight: 400;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--color-primary);
-    }
-
-    .hero-title {
-      margin-bottom: 3rem;
-    }
-
-    .hero-sub {
-      font-size: clamp(18px, 2.4vw, 22px);
-      font-weight: 400;
-      line-height: 1.65em;
-      color: var(--color-dark);
-      opacity: 0.72;
-      max-width: 580px;
-      margin-bottom: 2.5rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      gap: 3rem;
-      flex-wrap: wrap;
-    }
-
-    .hero-meta {
-      font-size: 14px;
-      color: var(--color-muted);
-      text-decoration: none;
-      font-weight: 400;
-      letter-spacing: 0.02em;
-      transition: color 0.2s var(--ease-smooth);
-    }
-    .hero-meta:hover { color: var(--color-primary); }
-    .hero-meta:visited { color: var(--color-muted); }
-
-    /* ─── CTA CIRCLE ─────────────────────────────────────────────────── */
-    .cta-circle {
-      width: 8rem;
-      height: 8rem;
-      border: 1.5px solid var(--color-primary);
-      border-radius: 50%;
-      color: var(--color-primary);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      text-decoration: none;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 0.4rem;
-      transition: background-color 0.3s var(--ease-smooth), color 0.3s var(--ease-smooth);
-      flex-shrink: 0;
-    }
-    .cta-circle:hover {
-      background-color: var(--color-primary);
-      color: var(--color-bg);
-    }
-    .cta-circle:visited { color: var(--color-primary); }
-    .cta-circle:hover, .cta-circle:hover:visited { color: var(--color-bg); }
-
-    .cta-circle-arrow {
-      font-size: 22px;
-      font-weight: 300;
-      line-height: 1;
-      transition: transform 0.3s var(--ease-smooth);
-    }
-    .cta-circle:hover .cta-circle-arrow {
-      transform: translate(2px, -2px);
-    }
-
-    /* ─── SCROLL PROGRESS ───────────────────────────────────────────── */
-    .scroll-progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 2px;
-      width: 0%;
-      background: var(--color-primary);
-      z-index: 200;
-      transition: width 0.08s linear;
-    }
-
-    /* ─── REVEAL ANIMATIONS ──────────────────────────────────────────── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(1.75rem);
-      transition: opacity 0.65s var(--ease-smooth), transform 0.65s var(--ease-smooth);
-    }
-    .reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .reveal:nth-child(2) { transition-delay: 0.1s; }
-    .reveal:nth-child(3) { transition-delay: 0.2s; }
-    .reveal:nth-child(4) { transition-delay: 0.3s; }
-
-    .reveal-left {
-      opacity: 0;
-      transform: translateX(-2.5rem);
-      transition: opacity 0.7s var(--ease-smooth), transform 0.7s var(--ease-smooth);
-    }
-    .reveal-right {
-      opacity: 0;
-      transform: translateX(2.5rem);
-      transition: opacity 0.7s var(--ease-smooth), transform 0.7s var(--ease-smooth);
-    }
-    .reveal-left.is-visible { opacity: 1; transform: translateX(0); }
-    .reveal-right.is-visible { opacity: 1; transform: translateX(0); }
-
-    /* ─── PAIN / INTRO SECTION ───────────────────────────────────────── */
-    #pain {
-      padding: clamp(4.5rem, 9vh, 8rem) 0;
-      background: var(--color-bg);
-    }
-
-    .pain-inner {
-      max-width: 820px;
-      padding-left: 2.5rem;
-      position: relative;
-    }
-    .pain-inner::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 3px;
-      height: 0;
-      background: var(--color-primary);
-      transition: height 1.4s var(--ease-smooth);
-    }
-    .pain-inner.border-grown::before { height: 100%; }
-
-    .pain-lead {
-      font-size: clamp(28px, 4.5vw, 48px);
-      font-weight: 700;
-      line-height: 1.2em;
-      color: var(--color-dark);
-      margin-bottom: 2rem;
-    }
-
-    .pain-body {
-      font-size: clamp(17px, 2vw, 20px);
-      font-weight: 400;
-      line-height: 1.8em;
-      color: var(--color-dark);
-      opacity: 0.65;
-    }
-
-    .pain-body strong {
-      color: var(--color-dark);
-      font-weight: 700;
-      opacity: 1;
-      -webkit-text-fill-color: initial;
-    }
-
-    /* ─── STATEMENT SECTION ─────────────────────────────────────────── */
-    .statement-section {
-      padding: clamp(5rem, 10vh, 9rem) 0;
-    }
-
-    .statement-text {
-      font-size: clamp(38px, 7.5vw, 96px);
-      font-weight: 700;
-      line-height: 1.2em;
-    }
-
-    .line-reveal {
-      display: block;
-      overflow: hidden;
-    }
-    .line-reveal-inner {
-      display: block;
-      transform: translateY(110%);
-      transition: transform 1s var(--ease-smooth);
-    }
-    .line-reveal:nth-child(2) .line-reveal-inner { transition-delay: 0.15s; }
-    .line-reveal:nth-child(3) .line-reveal-inner { transition-delay: 0.3s; }
-    .line-reveal-inner.is-visible { transform: translateY(0); }
-
-    /* ─── SERVICES SECTION ───────────────────────────────────────────── */
-    #services {
-      padding: clamp(4.5rem, 9vh, 8rem) 0;
-    }
-
-    .services-header {
-      margin-bottom: 4.5rem;
-    }
-
-    .services-label {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .services-label-line {
-      width: 24px;
-      height: 1px;
-      background: var(--color-primary);
-    }
-
-    .services-title {
-      margin-bottom: 1rem;
-    }
-
-    .services-sub {
-      font-size: clamp(16px, 2vw, 18px);
-      font-weight: 400;
-      color: var(--color-muted);
-      max-width: 440px;
-      line-height: 1.6em;
-    }
-
-    /* ─── ACCORDION ──────────────────────────────────────────────────── */
-    .accordion-item {
-      max-height: 7.5rem;
-      overflow: hidden;
-      border-bottom: 1px solid rgba(0, 73, 209, 0.15);
-      transition: max-height 0.9s var(--ease-smooth), background 0.3s var(--ease-smooth);
-      position: relative;
-    }
-
-    .accordion-item:first-child {
-      border-top: 1px solid rgba(0, 73, 209, 0.15);
-    }
-
-    .accordion-item.is-open {
-      max-height: 700px;
-    }
-
-    .accordion-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      gap: 2rem;
-      padding: 2rem 0;
-      user-select: none;
-    }
-
-    .accordion-number {
-      font-size: 12px;
-      font-weight: 400;
-      letter-spacing: 0.1em;
-      color: var(--color-primary);
-      flex-shrink: 0;
-      width: 2.5rem;
-      opacity: 0.7;
-    }
-
-    .accordion-title {
-      flex: 1;
-      font-size: clamp(24px, 3.8vw, 44px);
-      font-weight: 700;
-      color: var(--color-dark);
-      transition: color 0.25s var(--ease-smooth);
-      line-height: 1.1em;
-    }
-
-    .accordion-item:hover .accordion-title,
-    .accordion-item.is-open .accordion-title {
-      color: var(--color-primary);
-    }
-
-    .accordion-icon {
-      color: var(--color-primary);
-      transition: transform 0.5s var(--ease-smooth);
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.75rem;
-      font-weight: 300;
-      line-height: 1;
-      width: 2rem;
-    }
-
-    .accordion-item.is-open .accordion-icon {
-      transform: rotate(45deg);
-    }
-
-    .accordion-body {
-      opacity: 0;
-      transform: translateY(0.75rem);
-      transition: transform 0.5s var(--ease-smooth), opacity 0.45s var(--ease-smooth);
-      padding-bottom: 2.5rem;
-    }
-
-    .accordion-item.is-open .accordion-body {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .accordion-body-inner {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2rem 5rem;
-      padding-left: calc(2.5rem + 2rem);
-    }
-
-    .accordion-what {
-      font-size: 16px;
-      font-weight: 400;
-      line-height: 1.75em;
-      color: var(--color-dark);
-      opacity: 0.65;
-    }
-
-    .accordion-what li {
-      padding: 0.35rem 0;
-      padding-left: 1.2rem;
-      position: relative;
-    }
-
-    .accordion-what li::before {
-      content: '—';
-      position: absolute;
-      left: 0;
-      color: var(--color-primary);
-      font-size: 0.7em;
-      top: 0.5em;
-    }
-
-    .accordion-outcome {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .outcome-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: var(--color-primary);
-      text-transform: uppercase;
-    }
-
-    .outcome-tag::before {
-      content: '';
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--color-primary);
-      flex-shrink: 0;
-    }
-
-    .outcome-text {
-      font-size: clamp(15px, 1.8vw, 17px);
-      font-weight: 400;
-      color: var(--color-dark);
-      line-height: 1.65em;
-    }
-
-    /* ─── WHY SECTION ────────────────────────────────────────────────── */
-    #why {
-      padding: clamp(4.5rem, 9vh, 8rem) 0;
-      background: var(--color-surface-2);
-      border-top: 1px solid rgba(0, 73, 209, 0.1);
-      border-bottom: 1px solid rgba(0, 73, 209, 0.1);
-    }
-
-    .two-col {
-      display: flex;
-      align-items: flex-start;
-      gap: 5rem;
-    }
-
-    .two-col__sidebar {
-      width: 26%;
-      flex-shrink: 0;
-      position: sticky;
-      top: calc(var(--nav-h) + 3rem);
-    }
-
-    .two-col__main {
-      flex: 1;
-    }
-
-    .why-sidebar-label {
-      font-size: 12px;
-      font-weight: 400;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--color-primary);
-      display: block;
-      margin-bottom: 1rem;
-    }
-
-    .why-sidebar-heading {
-      font-size: clamp(26px, 3.5vw, 38px);
-      font-weight: 700;
-      color: var(--color-dark);
-      line-height: 1.15em;
-    }
-
-    .why-items {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .why-item {
-      display: grid;
-      grid-template-columns: 3rem 1fr;
-      gap: 0 1.5rem;
-      align-items: start;
-      padding: 2.25rem 0;
-      border-bottom: 1px solid rgba(0, 73, 209, 0.1);
-    }
-
-    .why-item:first-child {
-      border-top: 1px solid rgba(0, 73, 209, 0.1);
-    }
-
-    .why-num {
-      font-size: 12px;
-      font-weight: 400;
-      letter-spacing: 0.1em;
-      color: var(--color-primary);
-      padding-top: 0.35rem;
-      opacity: 0.7;
-    }
-
-    .why-title {
-      font-size: clamp(20px, 2.5vw, 26px);
-      font-weight: 700;
-      color: var(--color-dark);
-      margin-bottom: 0.6rem;
-      line-height: 1.25em;
-    }
-
-    .why-desc {
-      font-size: clamp(15px, 1.8vw, 17px);
-      font-weight: 400;
-      color: var(--color-dark);
-      opacity: 0.6;
-      line-height: 1.7em;
-    }
-
-    /* ─── CONTACT SECTION ────────────────────────────────────────────── */
-    #contact {
-      padding: clamp(5rem, 11vh, 9rem) 0;
-    }
-
-    .contact-inner {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 5rem;
-      flex-wrap: wrap;
-    }
-
-    .contact-left {
-      max-width: 580px;
-      flex: 1;
-    }
-
-    .contact-label {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 2rem;
-    }
-
-    .contact-label-line {
-      width: 24px;
-      height: 1px;
-      background: var(--color-primary);
-    }
-
-    .contact-label-text {
-      font-size: 12px;
-      font-weight: 400;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--color-primary);
-    }
-
-    .contact-title {
-      margin-bottom: 1.75rem;
-    }
-
-    .contact-body {
-      font-size: clamp(17px, 2vw, 20px);
-      font-weight: 400;
-      line-height: 1.75em;
-      color: var(--color-dark);
-      opacity: 0.65;
-      margin-bottom: 2.75rem;
-    }
-
-    .contact-email-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: clamp(16px, 2vw, 20px);
-      font-weight: 600;
-      color: var(--color-primary);
-      text-decoration: none;
-      letter-spacing: 0.01em;
-      transition: opacity 0.2s var(--ease-smooth);
-    }
-    .contact-email-link:hover { opacity: 0.65; color: var(--color-primary); }
-    .contact-email-link:visited { color: var(--color-primary); }
-
-    .contact-right {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1.25rem;
-      flex-shrink: 0;
-      padding-top: 1rem;
-    }
-
-    /* ─── FOOTER ─────────────────────────────────────────────────────── */
-    .footer {
-      background: var(--color-surface-2);
-      border-top: 1px solid rgba(0, 73, 209, 0.1);
-      padding: 4rem 0 3rem;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr;
-      gap: 1.5rem 3rem;
-      margin-bottom: 3.5rem;
-      align-items: start;
-    }
-
-    .footer-brand-name {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--color-primary);
-      margin-bottom: 0.6rem;
-    }
-
-    .footer-tagline {
-      font-size: 14px;
-      font-weight: 400;
-      color: var(--color-muted);
-      line-height: 1.65em;
-      max-width: 230px;
-    }
-
-    .footer-col-label {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--color-primary);
-      margin-bottom: 1.1rem;
-      display: block;
-      opacity: 0.7;
-    }
-
-    .footer-nav a {
-      display: block;
-      text-decoration: none;
-      font-size: 15px;
-      font-weight: 400;
-      color: var(--color-dark);
-      margin-bottom: 0.65rem;
-      transition: color 0.2s var(--ease-smooth);
-      opacity: 0.75;
-    }
-    .footer-nav a:hover { color: var(--color-primary); opacity: 1; }
-    .footer-nav a:visited { color: var(--color-dark); }
-
-    .footer-contact-email {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--color-primary);
-      text-decoration: none;
-      transition: opacity 0.2s var(--ease-smooth);
-      display: block;
-      margin-bottom: 0.6rem;
-    }
-    .footer-contact-email:hover { opacity: 0.65; }
-    .footer-contact-email:visited { color: var(--color-primary); }
-
-    .footer-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 2rem;
-      border-top: 1px solid rgba(0, 73, 209, 0.1);
-    }
-
-    .footer-copy {
-      font-size: 13px;
-      font-weight: 400;
-      color: var(--color-muted);
-      opacity: 0.7;
-    }
-
-    /* ─── RESPONSIVE ─────────────────────────────────────────────────── */
-    @media (max-width: 991px) {
-      h1 { font-size: 54px; }
-      p  { font-size: 17px; }
-
-      .two-col { flex-direction: column; gap: 3rem; }
-      .two-col__sidebar { width: 100%; position: static; }
-
-      .footer-grid { grid-template-columns: 1fr 1fr; }
-
-      .accordion-body-inner { grid-template-columns: 1fr; gap: 1.5rem; }
-    }
-
-    @media (max-width: 767px) {
-      h1 { font-size: 42px; }
-
-      .section { margin-bottom: 5rem; }
-
-      #hero {
-        padding-top: 3.5rem;
-        padding-bottom: 3.5rem;
-        min-height: auto;
-      }
-
-      .hero-actions { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
-
-      .accordion-title { font-size: 24px; }
-      .accordion-body-inner { padding-left: 0; }
-
-      .contact-inner { flex-direction: column; gap: 2.5rem; }
-      .contact-right { align-items: flex-start; padding-top: 0; }
-
-      .footer-grid { grid-template-columns: 1fr; }
-
-      .statement-text { font-size: clamp(30px, 9vw, 62px); }
-
-      .nav-links .nav-hide-mobile { display: none; }
-    }
-
-    @media (max-width: 479px) {
-      h1 { font-size: 36px; }
-      h2 { font-size: 28px; }
-      p  { font-size: 16px; }
-    }
+    .nav { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid var(--line); }
+    .nav-inner, .nav-links, .footer-inner { display: flex; align-items: center; justify-content: space-between; }
+    .nav-inner { min-height: 4.5rem; gap: 1rem; }
+    .nav-brand { font-size: 1.35rem; font-weight: 700; color: var(--color-primary); text-decoration: none; letter-spacing: -.055em; white-space: nowrap; }
+    .brand-suffix { font-weight: 400; }
+    .nav-links { gap: clamp(1rem, 2.5vw, 2.3rem); }
+    .nav-links a { font-size: .85rem; font-weight: 600; text-decoration: none; color: var(--color-muted); padding-block: .75rem; }
+    .nav-links a:hover, .email:hover { color: var(--color-primary); text-decoration: underline; text-underline-offset: .3em; }
+    .email { color: var(--color-primary); text-underline-offset: .3em; }
+    .hero-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr); gap: clamp(2.25rem, 5vw, 5rem); align-items: center; padding-block: clamp(3rem, 6vw, 5.5rem); }
+    .hero-title { font-size: clamp(2.75rem, 4.25vw, 3.65rem); line-height: 1.05; text-wrap: wrap; }
+    .hero-title span { display: block; color: var(--color-primary); }
+    .hero-copy { color: var(--color-muted); margin: 1.35rem 0 1.45rem; max-width: 35rem; font-size: clamp(1.05rem, 1.45vw, 1.18rem); line-height: 1.5; }
+    .hero-email { display: inline-block; font-size: .97rem; }
+    .eyebrow { display: flex; align-items: center; gap: .7rem; color: var(--color-primary); font-size: .72rem; line-height: 1.4; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 1.1rem; }
+    .eu-flag { flex: none; width: 1.8rem; height: 1.2rem; }
+    .architecture img { display: block; width: 100%; height: auto; aspect-ratio: 1.23; object-fit: cover; object-position: 52% 56%; filter: saturate(.66); }
+    .architecture figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-top: .65rem; color: var(--color-muted); font-size: .75rem; line-height: 1.45; }
+    .architecture figcaption a { text-underline-offset: .2em; }
+    .section { padding-block: clamp(3.5rem, 6.75vw, 6rem); }
+    .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 8vw, 7rem); }
+    .section h2 { font-size: clamp(2.15rem, 3.7vw, 3.25rem); }
+    .prose { max-width: 37rem; color: var(--color-muted); }
+    .prose p + p { margin-top: .85rem; }
+    #perspective { background: var(--color-surface-2); border-block: 1px solid var(--line); }
+    .framework { list-style: none; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); padding: 0; margin: 2.3rem 0 0; }
+    .framework li { position: relative; padding-right: clamp(1rem, 2vw, 2rem); }
+    .framework li:last-child { padding-right: 0; }
+    .framework li:not(:last-child)::before { content: ''; position: absolute; top: .99rem; left: 2.1rem; right: 0; height: 1px; background: #aec2e6; }
+    .step { display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid #93aed6; border-radius: 50%; color: var(--color-primary); font: .77rem/1 ui-monospace, monospace; }
+    .framework h3, .partner h3, .network h3 { font-size: clamp(1.3rem, 1.9vw, 1.62rem); line-height: 1.15; letter-spacing: -.035em; }
+    .framework h3 { margin: 1.15rem 0 .65rem; }
+    .framework p, .partner p { color: var(--color-muted); font-size: 1rem; line-height: 1.5; }
+    #outlook { background: var(--color-dark); color: #fff; }
+    #outlook .eyebrow { color: #b2cbff; }
+    #outlook h2 { max-width: 14em; }
+    .conviction { margin-top: 1rem; max-width: 34rem; color: #dee6f0; }
+    .network { align-self: center; border-left: 1px solid #506175; padding-left: clamp(1.6rem, 4vw, 3.5rem); }
+    .network p { color: #dee6f0; margin-top: .8rem; font-size: 1rem; line-height: 1.55; }
+    .partner-intro { align-items: end; }
+    .partner-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 2.3rem; gap: clamp(1.5rem, 5vw, 4.5rem); }
+    .partner { border-top: 1px solid var(--line); padding-top: 1.3rem; }
+    .partner .role { margin: .22rem 0 .65rem; color: var(--color-primary); font-weight: 600; font-size: .89rem; }
+    .partner p { max-width: 34rem; }
+    .footer { background: var(--color-surface-2); border-top: 1px solid var(--line); }
+    .footer-inner { gap: 1rem 2rem; flex-wrap: wrap; padding-block: 1.75rem; color: var(--color-muted); font-size: .88rem; }
+    @media (max-width: 55rem) {
+      .hero-layout { gap: 2rem; }
+      .framework { grid-template-columns: 1fr; gap: 0; }
+      .framework li, .framework li:last-child { padding: 0 0 1.5rem 3rem; }
+      .framework li:last-child { padding-bottom: 0; }
+      .step { position: absolute; top: 0; left: 0; }
+      .framework li:not(:last-child)::before { top: 2rem; bottom: 0; left: calc(1rem - .5px); height: auto; width: 1px; }
+      .framework h3 { margin: 0 0 .3rem; padding-top: .17rem; }
+      .framework p { max-width: 41rem; }
+    }
+    @media (max-width: 44rem) {
+      html { scroll-padding-top: 7.25rem; }
+      .nav-inner { display: block; padding-top: .7rem; }
+      .nav-links { gap: .25rem .7rem; justify-content: space-between; }
+      .nav-links a { font-size: .78rem; }
+      .hero-layout, .split, .partner-list { grid-template-columns: 1fr; gap: 1.65rem; }
+      .hero-layout { padding-block: 2.5rem; }
+      .hero-title { font-size: clamp(2.8rem, 9.5vw, 4rem); }
+      .architecture img { aspect-ratio: 1.75; }
+      .network { padding: 1.45rem 0 0; border: 0; border-top: 1px solid #506175; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
-
 <body>
-  <div class="scroll-progress" id="scrollProgress"></div>
-
-  <!-- ═══ NAV ════════════════════════════════════════════════════════ -->
-  <header class="nav" id="mainNav" role="banner">
-    <a class="nav-brand" href="#hero">Morety &amp; Nys</a>
-    <nav class="nav-links" aria-label="Main navigation">
-      <a href="#services" class="nav-hide-mobile">Solutions</a>
-      <a href="#why" class="nav-hide-mobile">Why us</a>
-      <a href="#contact" class="nav-cta">Contact →</a>
-    </nav>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="#hero">Morety &amp; Nys <span class="brand-suffix">Partners</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#perspective">Philosophy</a>
+        <a href="#approach">Framework</a>
+        <a href="#outlook">Investors</a>
+        <a href="#partnership">Partners</a>
+      </nav>
+    </div>
   </header>
 
-  <!-- ═══ HERO ════════════════════════════════════════════════════════ -->
-  <section id="hero">
-    <div class="container">
-      <div class="hero-inner">
-        <div class="hero-eyebrow reveal">
-          <span class="hero-eyebrow-line"></span>
-          <span class="hero-eyebrow-text">Financial Advisory · European SMBs</span>
-        </div>
-
-        <h1 class="hero-title reveal">
-          <span class="hero-static">Cash control &amp; margins for</span>
-          <span class="hero-rotating" id="rotatingPhrase">founder-led businesses.</span>
-        </h1>
-
-        <div class="hero-actions reveal">
-          <a class="cta-circle" href="#contact" aria-label="Get in touch">
-            <span class="cta-circle-arrow">↗</span>
-            <span>Get in<br>touch</span>
-          </a>
-          <a class="hero-meta" href="mailto:moretynys@protonmail.com">or write to us directly →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ PAIN / INTRO ════════════════════════════════════════════════ -->
-  <section id="pain">
-    <div class="container">
-      <div class="pain-inner">
-        <p class="pain-lead reveal-left">Most growing businesses manage their cash by feel.</p>
-        <p class="pain-body reveal-left">
-          No reliable short-term forecast. No clear picture of where margins actually come from. Finance running on spreadsheets and an accountant who reports two months late. Decisions made on instinct rather than data. And the nagging sense that the business is moving <strong>faster than the numbers can keep up.</strong>
-          <br><br>
-          It is what happens when growth outpaces financial infrastructure. We exist to close that gap.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ STATEMENT ══════════════════════════════════════════════════ -->
-  <div class="statement-section">
-    <div class="container">
-      <div class="statement-text" id="statementText">
-        <span class="line-reveal"><span class="line-reveal-inner gradient-text">Know your cash.</span></span>
-        <span class="line-reveal"><span class="line-reveal-inner gradient-text">Control your margins.</span></span>
-        <span class="line-reveal"><span class="line-reveal-inner gradient-text">Grow with clarity.</span></span>
-      </div>
-    </div>
-  </div>
-
-  <!-- ═══ SERVICES ════════════════════════════════════════════════════ -->
-  <section id="services" class="section">
-    <div class="container">
-
-      <div class="services-header reveal">
-        <div class="services-label">
-          <span class="services-label-line"></span>
-          <span class="label">Solutions</span>
-        </div>
-        <h2 class="services-title">Four engagements.<br>One clear outcome each.</h2>
-        <p class="services-sub">We focus where the leverage is — cash, working capital, margins.</p>
-      </div>
-
-      <div class="accordion-list" role="list">
-
-        <!-- 01 -->
-        <div class="accordion-item reveal" role="listitem">
-          <div class="accordion-header" role="button" tabindex="0" aria-expanded="false">
-            <span class="accordion-number">01</span>
-            <span class="accordion-title">Cash Diagnostic</span>
-            <span class="accordion-icon" aria-hidden="true">+</span>
-          </div>
-          <div class="accordion-body">
-            <div class="accordion-body-inner">
-              <ul class="accordion-what">
-                <li>Review of current cash visibility and reporting</li>
-                <li>Identification of risks, gaps, and inefficiencies</li>
-                <li>Prioritised action plan with clear next steps</li>
-              </ul>
-              <div class="accordion-outcome">
-                <span class="outcome-tag">Outcome</span>
-                <p class="outcome-text">A clear view of where you stand — and what to do next. Delivered in 1–2 weeks, fixed fee.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 02 -->
-        <div class="accordion-item reveal" role="listitem">
-          <div class="accordion-header" role="button" tabindex="0" aria-expanded="false">
-            <span class="accordion-number">02</span>
-            <span class="accordion-title">Cash Flow Control</span>
-            <span class="accordion-icon" aria-hidden="true">+</span>
-          </div>
-          <div class="accordion-body">
-            <div class="accordion-body-inner">
-              <ul class="accordion-what">
-                <li>13-week rolling cash flow model built for your business</li>
-                <li>Weekly cash monitoring and variance tracking</li>
-                <li>Working capital actions — receivables, payables, inventory</li>
-              </ul>
-              <div class="accordion-outcome">
-                <span class="outcome-tag">Outcome</span>
-                <p class="outcome-text">Full visibility and control of your short-term cash. No more surprises. Delivered in 3–5 weeks, fixed fee.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 03 -->
-        <div class="accordion-item reveal" role="listitem">
-          <div class="accordion-header" role="button" tabindex="0" aria-expanded="false">
-            <span class="accordion-number">03</span>
-            <span class="accordion-title">Profitability &amp; Performance</span>
-            <span class="accordion-icon" aria-hidden="true">+</span>
-          </div>
-          <div class="accordion-body">
-            <div class="accordion-body-inner">
-              <ul class="accordion-what">
-                <li>Margin analysis by product, client, and activity</li>
-                <li>Cost structure review and allocation logic</li>
-                <li>Concrete levers with quantified financial impact</li>
-              </ul>
-              <div class="accordion-outcome">
-                <span class="outcome-tag">Outcome</span>
-                <p class="outcome-text">You know exactly where you make money — and what to change first. Delivered in 4–6 weeks, fixed fee.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 04 -->
-        <div class="accordion-item reveal" role="listitem">
-          <div class="accordion-header" role="button" tabindex="0" aria-expanded="false">
-            <span class="accordion-number">04</span>
-            <span class="accordion-title">Ongoing Support</span>
-            <span class="accordion-icon" aria-hidden="true">+</span>
-          </div>
-          <div class="accordion-body">
-            <div class="accordion-body-inner">
-              <ul class="accordion-what">
-                <li>Monthly cash and KPI monitoring</li>
-                <li>Regular financial reviews with management</li>
-                <li>Ad-hoc analysis and decision support as needed</li>
-              </ul>
-              <div class="accordion-outcome">
-                <span class="outcome-tag">Outcome</span>
-                <p class="outcome-text">Control maintained over time — without a permanent finance hire. Monthly retainer.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ WHY SECTION ════════════════════════════════════════════════ -->
-  <section id="why">
-    <div class="container">
-      <div class="two-col">
-        <div class="two-col__sidebar reveal-left">
-          <span class="why-sidebar-label">Why Morety &amp; Nys</span>
-          <h2 class="why-sidebar-heading">Concrete.<br>Senior.<br>Fixed-price.</h2>
-        </div>
-        <div class="two-col__main why-items">
-          <div class="why-item reveal">
-            <span class="why-num">01</span>
-            <div>
-              <div class="why-title">Fast &amp; practical</div>
-              <p class="why-desc">Results in weeks, not months. No lengthy discovery phases. We work with what you have and deliver something usable from day one.</p>
-            </div>
-          </div>
-          <div class="why-item reveal">
-            <span class="why-num">02</span>
-            <div>
-              <div class="why-title">Fixed fees, no surprises</div>
-              <p class="why-desc">Every engagement is priced upfront. No billable hours, no scope creep, no awkward conversations mid-project. You know the number before we start.</p>
-            </div>
-          </div>
-          <div class="why-item reveal">
-            <span class="why-num">03</span>
-            <div>
-              <div class="why-title">Senior, start to finish</div>
-              <p class="why-desc">Principals work directly on every engagement. The person you meet is the person doing the work — not handing it off to a junior on day two.</p>
-            </div>
-          </div>
-          <div class="why-item reveal">
-            <span class="why-num">04</span>
-            <div>
-              <div class="why-title">CFO-level thinking, without the hire</div>
-              <p class="why-desc">Structured financial leadership available when you need it. For businesses that are growing faster than their finance function.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ CONTACT ════════════════════════════════════════════════════ -->
-  <section id="contact" class="section">
-    <div class="container">
-      <div class="contact-inner">
-        <div class="contact-left">
-          <div class="contact-label reveal">
-            <span class="contact-label-line"></span>
-            <span class="contact-label-text">Get in touch</span>
-          </div>
-          <h2 class="contact-title reveal">Let's talk<br>about your cash.</h2>
-          <p class="contact-body reveal">
-            A short conversation is enough to know if we can help. No pitch deck, no proposal before we have spoken. We will tell you honestly whether it makes sense to work together — and what we would do.
-          </p>
-          <a class="contact-email-link reveal" href="mailto:moretynys@protonmail.com">
-            moretynys@protonmail.com →
-          </a>
-        </div>
-        <div class="contact-right reveal-right">
-          <a class="cta-circle" href="mailto:moretynys@protonmail.com" aria-label="Write to us">
-            <span class="cta-circle-arrow">↗</span>
-            <span>Write<br>to us</span>
-          </a>
-          <span class="text-small">Response within 24 hours</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ FOOTER ══════════════════════════════════════════════════════ -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
+  <main id="main" tabindex="-1">
+    <section id="hero" aria-labelledby="hero-title">
+      <div class="container hero-layout">
         <div>
-          <div class="footer-brand-name">Morety &amp; Nys</div>
-          <p class="footer-tagline">Financial advisory for growing businesses — cash control, working capital, and profitability.</p>
+          <p class="eyebrow"><svg class="eu-flag" aria-hidden="true" width="27" height="18" viewBox="0 0 270 180">
+              <defs><path id="star" d="M0,-10 2.25,-3.1 9.51,-3.1 3.63,1.18 5.88,8.09 0,3.82 -5.88,8.09 -3.63,1.18 -9.51,-3.1 -2.25,-3.1Z"/></defs>
+              <path fill="#003399" d="M0 0h270v180H0z"/>
+              <g fill="#ffcc00"><use href="#star" x="135" y="30"/><use href="#star" x="165" y="38.04"/><use href="#star" x="186.96" y="60"/><use href="#star" x="195" y="90"/><use href="#star" x="186.96" y="120"/><use href="#star" x="165" y="141.96"/><use href="#star" x="135" y="150"/><use href="#star" x="105" y="141.96"/><use href="#star" x="83.04" y="120"/><use href="#star" x="75" y="90"/><use href="#star" x="83.04" y="60"/><use href="#star" x="105" y="38.04"/></g>
+            </svg>European business acquisitions</p>
+          <h1 class="hero-title" id="hero-title">New ownership for <span>European industry.</span></h1>
+          <p class="hero-copy">We are two entrepreneurs seeking to acquire established manufacturers and specialist B2B companies in Europe. We lead each acquisition, bring in investors deal by deal and work directly with the management team.</p>
+          <a class="email hero-email" href="mailto:moretynys@protonmail.com">moretynys@protonmail.com</a>
         </div>
+        <figure class="architecture">
+          <img src="assets/fagus-werk.webp" alt="Brick and glass façades of the Fagus factory in Alfeld, Germany" width="1280" height="853" fetchpriority="high">
+          <figcaption><span>Fagus-Werk, Alfeld, Germany</span><span><a href="https://commons.wikimedia.org/wiki/File:Fagus-Werk_MainBuilding_017_3588.jpg">Ludvig14</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" aria-label="Photograph licence: Creative Commons Attribution-ShareAlike 4.0">CC BY-SA 4.0</a> · Cropped, toned</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="perspective" class="section" aria-labelledby="perspective-title">
+      <div class="container split">
         <div>
-          <span class="footer-col-label">Navigation</span>
-          <nav class="footer-nav" aria-label="Footer navigation">
-            <a href="#services">Solutions</a>
-            <a href="#why">Why us</a>
-            <a href="#contact">Contact</a>
-          </nav>
+          <p class="eyebrow">Our philosophy</p>
+          <h2 id="perspective-title">Preserve what makes a business valuable. Modernise what holds it back.</h2>
         </div>
-        <div>
-          <span class="footer-col-label">Contact</span>
-          <a class="footer-contact-email" href="mailto:moretynys@protonmail.com">moretynys@protonmail.com</a>
+        <div class="prose">
+          <p>We look for businesses facing succession, a sale or a turnaround. A distinctive product, a trusted name or a skill that took decades to master can be a good reason to buy.</p>
+          <p>We pursue an acquisition when we can see how to strengthen the business. That might mean freeing cash tied up in stock, easing a production bottleneck or taking a proven product to a new market.</p>
         </div>
       </div>
-      <div class="footer-bottom">
-        <span class="footer-copy">© 2025 Morety &amp; Nys</span>
+    </section>
+
+    <section id="approach" class="section" aria-labelledby="approach-title">
+      <div class="container">
+        <p class="eyebrow">Our framework</p>
+        <h2 id="approach-title">How we approach an acquisition</h2>
+        <ol class="framework" role="list">
+          <li><span class="step" aria-hidden="true">01</span><h3>Find the business</h3><p>We meet owners and advisers to understand the business, its customers and the reason for a change of ownership.</p></li>
+          <li><span class="step" aria-hidden="true">02</span><h3>Test the case</h3><p>We examine cash flow, margins and risks, then assess what our skills and those of our network could realistically improve.</p></li>
+          <li><span class="step" aria-hidden="true">03</span><h3>Structure the deal</h3><p>We propose terms and present the plan, risks and capital required. Each prospective investor decides whether to participate.</p></li>
+          <li><span class="step" aria-hidden="true">04</span><h3>Lead as owners</h3><p>After acquisition, we work with management on finances, operations and growth, bringing in specialists where the business needs them.</p></li>
+        </ol>
       </div>
+    </section>
+
+    <section id="outlook" class="section" aria-labelledby="outlook-title">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">Our investment perspective</p>
+          <h2 id="outlook-title">European capital for European businesses.</h2>
+          <p class="conviction">We focus exclusively on Europe so that capital earned here can help develop businesses here.</p>
+          <p class="conviction">An experienced operator can spot a defect that a sensor misses. We believe documenting that judgement can help train successors and make industrial automation more effective.</p>
+        </div>
+        <div class="network">
+          <h3>A community of private investors</h3>
+          <p>Through private events and educational briefings, we are building a network of entrepreneurs and corporate professionals, including people considering their first private investment.</p>
+          <p>Investing together can make smaller individual commitments possible, depending on the deal. We take responsibility for working with the business. Investors can participate without taking on an operating role.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="partnership" class="section" aria-labelledby="partnership-title">
+      <div class="container">
+        <div class="split partner-intro">
+          <div><p class="eyebrow">The partnership</p><h2 id="partnership-title">The founding partners</h2></div>
+          <div class="prose"><p>We both worked as financial controllers at BMW, supporting international markets. We also advise start-ups on strategic finance and cash-flow management.</p></div>
+        </div>
+        <div class="partner-list">
+          <article class="partner">
+            <h3>Bruno Morety</h3>
+            <p class="role">Strategy &amp; leadership</p>
+            <p>Bruno translates financial analysis into commercial decisions and works with leadership teams to put them into practice.</p>
+          </article>
+          <article class="partner">
+            <h3>Nys</h3>
+            <p class="role">Finance &amp; performance</p>
+            <p>Nys examines cash flow, costs and margins. He tests the assumptions behind each deal and identifies where performance can improve.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="contact" class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 Morety &amp; Nys Partners</span>
+      <a class="email" href="mailto:moretynys@protonmail.com">moretynys@protonmail.com</a>
     </div>
   </footer>
-
-  <!-- ═══ SCRIPT ══════════════════════════════════════════════════════ -->
-  <script>
-    // ── 0. ROTATING HEADLINE ────────────────────────────────────────
-    const rotatingPhrases = [
-      'founder-led businesses.',
-      'scaling SMBs without visibility.',
-      'companies outpacing their finance.',
-      'teams managing cash by instinct.'
-    ];
-    let rotatingIndex = 0;
-    const rotatingEl = document.getElementById('rotatingPhrase');
-    if (rotatingEl) {
-      setInterval(() => {
-        rotatingEl.classList.add('fade');
-        setTimeout(() => {
-          rotatingIndex = (rotatingIndex + 1) % rotatingPhrases.length;
-          rotatingEl.textContent = rotatingPhrases[rotatingIndex];
-          rotatingEl.classList.remove('fade');
-        }, 500);
-      }, 4500);
-    }
-
-    // ── 1. NAV SHADOW + SCROLL PROGRESS ────────────────────────────
-    const nav = document.getElementById('mainNav');
-    const scrollProgress = document.getElementById('scrollProgress');
-    window.addEventListener('scroll', () => {
-      nav.classList.toggle('scrolled', window.scrollY > 20);
-      if (scrollProgress) {
-        const total = document.documentElement.scrollHeight - window.innerHeight;
-        scrollProgress.style.width = (window.scrollY / total * 100) + '%';
-      }
-    }, { passive: true });
-
-    // ── 2. SCROLL REVEAL (up / left / right) ────────────────────────
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        entry.target.classList.toggle('is-visible', entry.isIntersecting);
-      });
-    }, { threshold: 0.1, rootMargin: '-15px 0px' });
-
-    document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => revealObserver.observe(el));
-
-    // ── 3. STATEMENT LINE REVEAL ────────────────────────────────────
-    const statementEl = document.getElementById('statementText');
-    if (statementEl) {
-      const lineObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.querySelectorAll('.line-reveal-inner').forEach((line, i) => {
-              setTimeout(() => line.classList.add('is-visible'), i * 150);
-            });
-          } else {
-            entry.target.querySelectorAll('.line-reveal-inner').forEach(line => {
-              line.classList.remove('is-visible');
-            });
-          }
-        });
-      }, { threshold: 0.25 });
-      lineObserver.observe(statementEl);
-    }
-
-    // ── 4. PAIN BORDER GROW ─────────────────────────────────────────
-    const painInner = document.querySelector('.pain-inner');
-    if (painInner) {
-      const borderObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          entry.target.classList.toggle('border-grown', entry.isIntersecting);
-        });
-      }, { threshold: 0.1 });
-      borderObserver.observe(painInner);
-    }
-
-    // ── 5. WHY NUMBERS COUNT-UP ─────────────────────────────────────
-    document.querySelectorAll('.why-num').forEach((el, i) => {
-      const target = i + 1;
-      const pad = n => String(n).padStart(2, '0');
-      let countInterval = null;
-      const numObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            clearInterval(countInterval);
-            let count = 0;
-            el.textContent = pad(0);
-            countInterval = setInterval(() => {
-              count++;
-              el.textContent = pad(count);
-              if (count >= target) clearInterval(countInterval);
-            }, 90);
-          }
-        });
-      }, { threshold: 0.5 });
-      numObserver.observe(el);
-    });
-
-    // ── 6. ACCORDION — hover on desktop, click on touch ─────────────
-    const hasFinePointer = () => window.matchMedia('(pointer: fine)').matches;
-
-    document.querySelectorAll('.accordion-item').forEach(item => {
-      const header = item.querySelector('.accordion-header');
-      let closeTimer = null;
-
-      function openItem() {
-        clearTimeout(closeTimer);
-        document.querySelectorAll('.accordion-item').forEach(i => {
-          if (i !== item) {
-            i.classList.remove('is-open');
-            i.querySelector('.accordion-header').setAttribute('aria-expanded', 'false');
-          }
-        });
-        item.classList.add('is-open');
-        header.setAttribute('aria-expanded', 'true');
-      }
-
-      function scheduleClose() {
-        closeTimer = setTimeout(() => {
-          item.classList.remove('is-open');
-          header.setAttribute('aria-expanded', 'false');
-        }, 220);
-      }
-
-      // Desktop: hover open / hover-away close
-      item.addEventListener('mouseenter', () => {
-        if (hasFinePointer()) { clearTimeout(closeTimer); openItem(); }
-      });
-      item.addEventListener('mouseleave', () => {
-        if (hasFinePointer()) scheduleClose();
-      });
-
-      // Touch: click toggle
-      header.addEventListener('click', () => {
-        if (!hasFinePointer()) {
-          const wasOpen = item.classList.contains('is-open');
-          document.querySelectorAll('.accordion-item').forEach(i => {
-            i.classList.remove('is-open');
-            i.querySelector('.accordion-header').setAttribute('aria-expanded', 'false');
-          });
-          if (!wasOpen) openItem();
-        }
-      });
-
-      // Keyboard accessibility
-      header.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          const wasOpen = item.classList.contains('is-open');
-          document.querySelectorAll('.accordion-item').forEach(i => {
-            i.classList.remove('is-open');
-            i.querySelector('.accordion-header').setAttribute('aria-expanded', 'false');
-          });
-          if (!wasOpen) openItem();
-        }
-      });
-    });
-  </script>
-
 </body>
 </html>
