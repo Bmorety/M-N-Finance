@@ -75,7 +75,6 @@
     .section { padding-block: clamp(3.5rem, 6.75vw, 6rem); }
     .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 8vw, 7rem); }
     .section h2 { font-size: clamp(2.15rem, 3.7vw, 3.25rem); }
-    .prose { max-width: 37rem; color: var(--color-muted); }
     #perspective { background: var(--color-surface-2); border-block: 1px solid var(--line); }
     .criteria { list-style: none; padding: 0; }
     .criteria li, .network li { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: 1rem; }
@@ -93,7 +92,7 @@
     .step { display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid #93aed6; border-radius: 50%; color: var(--color-primary); font: .77rem/1 ui-monospace, monospace; }
     .framework h3, .partner h3 { font-size: clamp(1.3rem, 1.9vw, 1.62rem); line-height: 1.15; letter-spacing: -.035em; }
     .framework h3 { margin: 1.15rem 0 .65rem; }
-    .framework p, .partner p { color: var(--color-muted); font-size: 1rem; line-height: 1.5; }
+    .framework p { color: var(--color-muted); font-size: 1rem; line-height: 1.5; }
     #outlook { background: var(--color-dark); color: #fff; }
     #outlook .eyebrow { color: #b2cbff; }
     #outlook h2 { max-width: 14em; }
@@ -105,11 +104,17 @@
     .network li + li { border-top: 1px solid #506175; margin-top: 1rem; padding-top: 1rem; }
     .network h3 { color: #fff; font-size: 1.15rem; letter-spacing: -.02em; }
     .network p { color: #dee6f0; margin-top: .3rem; font-size: 1rem; line-height: 1.45; }
-    .partner-intro { align-items: end; }
     .partner-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 2.3rem; gap: clamp(1.5rem, 5vw, 4.5rem); }
     .partner-portrait { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; margin-bottom: 1.15rem; }
-    .partner .role { margin: .22rem 0 .65rem; color: var(--color-primary); font-weight: 600; font-size: .89rem; }
-    .partner p { max-width: 34rem; }
+    .partner .role { margin-top: .22rem; color: var(--color-primary); font-weight: 600; font-size: .89rem; }
+    .partner h4 { margin: 1.2rem 0 .65rem; padding-top: .85rem; border-top: 1px solid var(--line); color: var(--color-muted); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
+    .partner dl { margin: 0; }
+    .partner dt { font-weight: 600; }
+    .partner dd { margin: .12rem 0 0; color: var(--color-muted); font-size: .93rem; line-height: 1.45; }
+    .partner dd + dt { margin-top: .65rem; }
+    .partner ul { padding-left: 1.15rem; line-height: 1.45; }
+    .partner li + li { margin-top: .38rem; }
+    .partner li::marker { color: var(--color-primary); }
     .footer { background: var(--color-surface-2); border-top: 1px solid var(--line); }
     .footer-inner { gap: 1rem 2rem; flex-wrap: wrap; padding-block: 1.75rem; color: var(--color-muted); font-size: .88rem; }
     @media (max-width: 55rem) {
@@ -215,11 +220,11 @@
         <ul class="network" role="list">
           <li>
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M2 20v-1.5A5.5 5.5 0 0 1 7.5 13h3a5.5 5.5 0 0 1 5.5 5.5V20M16 5a3.2 3.2 0 0 1 0 6.2M18 13.5a5 5 0 0 1 4 5V20"/></svg>
-            <div><h3>Meet at private events</h3><p>We bring people from different industries around one table to exchange experience. What would you want to know before buying a business like yours?</p></div>
+            <div><h3>Meet at private events</h3><p>Led by Bruno, our private events connect entrepreneurs and corporate professionals to exchange experience and explore investment opportunities.</p></div>
           </li>
           <li>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2.5-10-2v14c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v14"/></svg>
-            <div><h3>Learn how a deal works</h3><p>Our guides and briefings cover the first steps in private markets, from reading a company’s cash flow to understanding what you’d own and what you could lose.</p></div>
+            <div><h3>Investor education &amp; tools</h3><p>Led by Nicolas, our guides, briefings and financial tools help first-time investors assess opportunities, understand deal structures and evaluate risk.</p></div>
           </li>
           <li>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-4 0h8M3 7l18-2M5.5 7 2 14h7l-3.5-7Zm13-1L15 13h7l-3.5-7ZM2 14a3.5 3 0 0 0 7 0m6-1a3.5 3 0 0 0 7 0"/></svg>
@@ -231,22 +236,43 @@
 
     <section id="partnership" class="section" aria-labelledby="partnership-title">
       <div class="container">
-        <div class="split partner-intro">
-          <div><p class="eyebrow">Our partnership</p><h2 id="partnership-title">Who we are</h2></div>
-          <div class="prose"><p>We both worked as financial controllers for BMW’s international markets. Today we also help start-ups plan growth and manage cash flow.</p></div>
-        </div>
+        <h2 id="partnership-title">Founding partners</h2>
         <div class="partner-list">
           <article class="partner">
-            <img class="partner-portrait" src="assets/bruno-morety.webp" alt="Bruno Morety" width="960" height="640" loading="lazy" decoding="async">
+            <img class="partner-portrait" src="assets/bruno-morety.webp?v=stone-merino" alt="Bruno Morety" width="960" height="640" loading="lazy" decoding="async">
             <h3>Bruno Morety</h3>
-            <p class="role">Financial strategy &amp; community</p>
-            <p>I combine financial strategy with commercial instinct to decide where a business can grow. I build our community and host our private events.</p>
+            <p class="role">Growth Strategy &amp; Community</p>
+            <h4>Experience</h4>
+            <dl>
+              <dt>Sales controlling · BMW Motorrad</dt>
+              <dd>Asia-Pacific &amp; North America · 5 years</dd>
+              <dt>Founder · Start-up finance consultancy</dt>
+              <dd>Growth plans, cash forecasts and fundraising cases</dd>
+            </dl>
+            <h4>Skills</h4>
+            <ul>
+              <li>Assess market potential and model launch prices</li>
+              <li>Forecast revenue and quantify funding needs</li>
+              <li>Investor community development and private events</li>
+            </ul>
           </article>
           <article class="partner">
-            <img class="partner-portrait" src="assets/nicolas-nys.webp" alt="Nicolas Nys" width="960" height="640" loading="lazy" decoding="async">
-            <h3>Nicolas Nys</h3>
-            <p class="role">Financial analysis &amp; investor education</p>
-            <p>I examine cash flow and margins to test the case for each deal. I create guides and briefings for people exploring their first private investment.</p>
+            <img class="partner-portrait" src="assets/nicolas-nys.webp" alt="Nicolas Nÿs" width="960" height="640" loading="lazy" decoding="async">
+            <h3>Nicolas Nÿs</h3>
+            <p class="role">Financial Strategy &amp; Investor Education</p>
+            <h4>Experience</h4>
+            <dl>
+              <dt>BMW Group · Since June 2017</dt>
+              <dd>European sales &amp; marketing controlling · Munich, since October 2023</dd>
+              <dt>Brand controlling &amp; retail finance</dt>
+              <dd>Sales programmes and retail costs in France · BMW, MINI and BMW i</dd>
+            </dl>
+            <h4>Skills</h4>
+            <ul>
+              <li>Quantify how cost savings affect margins and cash flow</li>
+              <li>Assess the return on sales incentives and marketing spend</li>
+              <li>Investor education and financial decision-making tools</li>
+            </ul>
           </article>
         </div>
       </div>
