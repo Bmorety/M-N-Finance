@@ -78,10 +78,12 @@
     .prose { max-width: 37rem; color: var(--color-muted); }
     #perspective { background: var(--color-surface-2); border-block: 1px solid var(--line); }
     .criteria { list-style: none; padding: 0; }
-    .criteria li { display: grid; grid-template-columns: 1.6rem 1fr; gap: 1rem; padding-block: 1rem; border-top: 1px solid var(--line); }
+    .criteria li, .network li { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: 1rem; }
+    .criteria li { padding-block: 1rem; border-top: 1px solid var(--line); }
     .criteria li:first-child { padding-top: 0; border: 0; }
     .criteria li:last-child { padding-bottom: 0; }
-    .criteria svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: var(--color-primary); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .criteria svg, .network svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: var(--color-primary); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .network svg { stroke: #b2cbff; }
     .criteria h3 { font-size: 1.12rem; letter-spacing: -.02em; }
     .criteria p { color: var(--color-muted); margin-top: .3rem; font-size: 1rem; line-height: 1.45; }
     .framework { list-style: none; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); padding: 0; margin: 2.3rem 0 0; }
@@ -89,19 +91,20 @@
     .framework li:last-child { padding-right: 0; }
     .framework li:not(:last-child)::before { content: ''; position: absolute; top: .99rem; left: 2.1rem; right: 0; height: 1px; background: #aec2e6; }
     .step { display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid #93aed6; border-radius: 50%; color: var(--color-primary); font: .77rem/1 ui-monospace, monospace; }
-    .framework h3, .partner h3, .network h3 { font-size: clamp(1.3rem, 1.9vw, 1.62rem); line-height: 1.15; letter-spacing: -.035em; }
+    .framework h3, .partner h3 { font-size: clamp(1.3rem, 1.9vw, 1.62rem); line-height: 1.15; letter-spacing: -.035em; }
     .framework h3 { margin: 1.15rem 0 .65rem; }
     .framework p, .partner p { color: var(--color-muted); font-size: 1rem; line-height: 1.5; }
     #outlook { background: var(--color-dark); color: #fff; }
     #outlook .eyebrow { color: #b2cbff; }
     #outlook h2 { max-width: 14em; }
-    .conviction { margin-top: 1rem; max-width: 34rem; color: #dee6f0; }
-    .network { align-self: center; border-left: 1px solid #506175; padding-left: clamp(1.6rem, 4vw, 3.5rem); }
-    .network ul { margin-top: .8rem; padding-left: 1.1rem; color: #dee6f0; font-size: 1rem; line-height: 1.5; }
-    .network li { padding-left: .2rem; }
-    .network li + li { margin-top: .65rem; }
-    .network li::marker { color: #b2cbff; }
-    .network strong { color: #fff; }
+    .conviction, .philosophy-example { margin-top: 1rem; max-width: 34rem; }
+    .philosophy-example { color: var(--color-muted); }
+    .conviction { color: #dee6f0; }
+    .community-email { display: inline-block; margin-top: 1.25rem; color: #b2cbff; text-underline-offset: .3em; }
+    .network { align-self: center; border-left: 1px solid #506175; padding-left: clamp(1.6rem, 4vw, 3.5rem); list-style: none; }
+    .network li + li { border-top: 1px solid #506175; margin-top: 1rem; padding-top: 1rem; }
+    .network h3 { color: #fff; font-size: 1.15rem; letter-spacing: -.02em; }
+    .network p { color: #dee6f0; margin-top: .3rem; font-size: 1rem; line-height: 1.45; }
     .partner-intro { align-items: end; }
     .partner-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 2.3rem; gap: clamp(1.5rem, 5vw, 4.5rem); }
     .partner-portrait { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; margin-bottom: 1.15rem; }
@@ -141,7 +144,7 @@
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#perspective">Philosophy</a>
         <a href="#approach">Framework</a>
-        <a href="#outlook">Investors</a>
+        <a href="#outlook">Community</a>
         <a href="#partnership">Partners</a>
       </nav>
     </div>
@@ -160,7 +163,7 @@
           <p class="hero-copy">We’re looking to buy and run an established European manufacturer or specialist B2B business. We invite private investors to join us deal by deal.</p>
           <a class="email hero-email" href="mailto:moretynys@protonmail.com">moretynys@protonmail.com</a>
         </div>
-        <img class="hero-image" src="assets/rolled-steel.webp" alt="Illustrative close-up of the curved layers of a steel coil" width="1280" height="854" fetchpriority="high">
+        <img class="hero-image" src="assets/workshop-drawing.webp" alt="Illustration of two people reviewing a technical drawing at a workshop bench" width="760" height="502" fetchpriority="high">
       </div>
     </section>
 
@@ -169,6 +172,7 @@
         <div>
           <p class="eyebrow">Our philosophy</p>
           <h2 id="perspective-title">Keep the know‑how. Improve how the business runs.</h2>
+          <p class="philosophy-example">A skilled operator’s eye for defects can help train an apprentice or improve an automated inspection.</p>
         </div>
         <ul class="criteria" role="list">
           <li>
@@ -203,18 +207,25 @@
     <section id="outlook" class="section" aria-labelledby="outlook-title">
       <div class="container split">
         <div>
-          <p class="eyebrow">Where we invest</p>
+          <p class="eyebrow">Our investor community</p>
           <h2 id="outlook-title">European capital for European businesses.</h2>
-          <p class="conviction">We invest only in Europe to keep capital and industrial know-how here. A skilled operator’s eye for defects can help train an apprentice or improve an automated inspection.</p>
+          <p class="conviction">We invest exclusively in Europe. We’re building a community where entrepreneurs and corporate professionals can learn from one another before deciding whether to invest together.</p>
+          <a class="community-email" href="mailto:moretynys@protonmail.com?subject=Investor%20community%20enquiry" aria-label="Email us about the investor community at moretynys@protonmail.com">moretynys@protonmail.com</a>
         </div>
-        <div class="network">
-          <h3>How you can invest with us</h3>
-          <ul>
-            <li><strong>Meet us.</strong> Our private events and briefings introduce entrepreneurs and corporate professionals to private investing.</li>
-            <li><strong>Choose each deal.</strong> Investing together can allow smaller commitments, including for first-time investors.</li>
-            <li><strong>Leave operations to us.</strong> We work directly with management. Your day-to-day involvement is optional.</li>
-          </ul>
-        </div>
+        <ul class="network" role="list">
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M2 20v-1.5A5.5 5.5 0 0 1 7.5 13h3a5.5 5.5 0 0 1 5.5 5.5V20M16 5a3.2 3.2 0 0 1 0 6.2M18 13.5a5 5 0 0 1 4 5V20"/></svg>
+            <div><h3>Meet at private events</h3><p>We bring people from different industries around one table to exchange experience. What would you want to know before buying a business like yours?</p></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2.5-10-2v14c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v14"/></svg>
+            <div><h3>Learn how a deal works</h3><p>Our guides and briefings cover the first steps in private markets, from reading a company’s cash flow to understanding what you’d own and what you could lose.</p></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-4 0h8M3 7l18-2M5.5 7 2 14h7l-3.5-7Zm13-1L15 13h7l-3.5-7ZM2 14a3.5 3 0 0 0 7 0m6-1a3.5 3 0 0 0 7 0"/></svg>
+            <div><h3>Choose whether to invest</h3><p>When we find a business we want to buy, we share the case and terms. Investing together can allow smaller commitments. We take the operating role.</p></div>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -228,14 +239,14 @@
           <article class="partner">
             <img class="partner-portrait" src="assets/bruno-morety.webp" alt="Bruno Morety" width="960" height="640" loading="lazy" decoding="async">
             <h3>Bruno Morety</h3>
-            <p class="role">Strategy &amp; leadership</p>
-            <p>I help leadership teams use the numbers to decide where to grow and what to prioritise.</p>
+            <p class="role">Financial strategy &amp; community</p>
+            <p>I combine financial strategy with commercial instinct to decide where a business can grow. I build our community and host our private events.</p>
           </article>
           <article class="partner">
             <img class="partner-portrait" src="assets/nicolas-nys.webp" alt="Nicolas Nys" width="960" height="640" loading="lazy" decoding="async">
             <h3>Nicolas Nys</h3>
-            <p class="role">Finance &amp; performance</p>
-            <p>I test the assumptions behind each deal and look for ways to improve cash flow and margins.</p>
+            <p class="role">Financial analysis &amp; investor education</p>
+            <p>I examine cash flow and margins to test the case for each deal. I create guides and briefings for people exploring their first private investment.</p>
           </article>
         </div>
       </div>
