@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Morety &amp; Nys Partners | European Business Acquisitions</title>
-  <meta name="description" content="Morety &amp; Nys Partners seeks to acquire and develop established European manufacturers and specialist B2B businesses alongside private investors.">
+  <meta name="description" content="We seek to buy and run established European manufacturers and specialist B2B businesses. We invite private investors to join us deal by deal.">
   <link rel="canonical" href="https://moretynys.com/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_GB">
   <meta property="og:url" content="https://moretynys.com/">
   <meta property="og:site_name" content="Morety &amp; Nys Partners">
   <meta property="og:title" content="Morety &amp; Nys Partners | European Business Acquisitions">
-  <meta property="og:description" content="Morety &amp; Nys Partners seeks to acquire and develop established European manufacturers and specialist B2B businesses alongside private investors.">
+  <meta property="og:description" content="We seek to buy and run established European manufacturers and specialist B2B businesses. We invite private investors to join us deal by deal.">
   <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#ffffff">
   <style>
@@ -36,7 +36,7 @@
       font-family: var(--font-main);
       -webkit-font-smoothing: antialiased;
     }
-    h1, h2, h3, p, figure, ol { margin: 0; }
+    h1, h2, h3, p, ol, ul { margin: 0; }
     h1, h2, h3 { text-wrap: balance; }
     h1, h2 { letter-spacing: -0.055em; line-height: 1.04; font-weight: 600; }
     h2 { font-size: clamp(2.25rem, 4.3vw, 3.75rem); }
@@ -71,15 +71,19 @@
     .hero-email { display: inline-block; font-size: .97rem; }
     .eyebrow { display: flex; align-items: center; gap: .7rem; color: var(--color-primary); font-size: .72rem; line-height: 1.4; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 1.1rem; }
     .eu-flag { flex: none; width: 1.8rem; height: 1.2rem; }
-    .architecture img { display: block; width: 100%; height: auto; aspect-ratio: 1.23; object-fit: cover; object-position: 52% 56%; filter: saturate(.66); }
-    .architecture figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-top: .65rem; color: var(--color-muted); font-size: .75rem; line-height: 1.45; }
-    .architecture figcaption a { text-underline-offset: .2em; }
+    .hero-image { display: block; width: 100%; height: auto; aspect-ratio: 1.32; object-fit: cover; object-position: 65% center; }
     .section { padding-block: clamp(3.5rem, 6.75vw, 6rem); }
     .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 8vw, 7rem); }
     .section h2 { font-size: clamp(2.15rem, 3.7vw, 3.25rem); }
     .prose { max-width: 37rem; color: var(--color-muted); }
-    .prose p + p { margin-top: .85rem; }
     #perspective { background: var(--color-surface-2); border-block: 1px solid var(--line); }
+    .criteria { list-style: none; padding: 0; }
+    .criteria li { display: grid; grid-template-columns: 1.6rem 1fr; gap: 1rem; padding-block: 1rem; border-top: 1px solid var(--line); }
+    .criteria li:first-child { padding-top: 0; border: 0; }
+    .criteria li:last-child { padding-bottom: 0; }
+    .criteria svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: var(--color-primary); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .criteria h3 { font-size: 1.12rem; letter-spacing: -.02em; }
+    .criteria p { color: var(--color-muted); margin-top: .3rem; font-size: 1rem; line-height: 1.45; }
     .framework { list-style: none; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); padding: 0; margin: 2.3rem 0 0; }
     .framework li { position: relative; padding-right: clamp(1rem, 2vw, 2rem); }
     .framework li:last-child { padding-right: 0; }
@@ -93,11 +97,14 @@
     #outlook h2 { max-width: 14em; }
     .conviction { margin-top: 1rem; max-width: 34rem; color: #dee6f0; }
     .network { align-self: center; border-left: 1px solid #506175; padding-left: clamp(1.6rem, 4vw, 3.5rem); }
-    .network p { color: #dee6f0; margin-top: .8rem; font-size: 1rem; line-height: 1.55; }
+    .network ul { margin-top: .8rem; padding-left: 1.1rem; color: #dee6f0; font-size: 1rem; line-height: 1.5; }
+    .network li { padding-left: .2rem; }
+    .network li + li { margin-top: .65rem; }
+    .network li::marker { color: #b2cbff; }
+    .network strong { color: #fff; }
     .partner-intro { align-items: end; }
     .partner-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 2.3rem; gap: clamp(1.5rem, 5vw, 4.5rem); }
     .partner-portrait { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; margin-bottom: 1.15rem; }
-    .partner-portrait--bruno { filter: brightness(1.055) contrast(.965); }
     .partner .role { margin: .22rem 0 .65rem; color: var(--color-primary); font-weight: 600; font-size: .89rem; }
     .partner p { max-width: 34rem; }
     .footer { background: var(--color-surface-2); border-top: 1px solid var(--line); }
@@ -120,7 +127,7 @@
       .hero-layout, .split, .partner-list { grid-template-columns: 1fr; gap: 1.65rem; }
       .hero-layout { padding-block: 2.5rem; }
       .hero-title { font-size: clamp(2.8rem, 9.5vw, 4rem); }
-      .architecture img { aspect-ratio: 1.75; }
+      .hero-image { aspect-ratio: 1.75; }
       .network { padding: 1.45rem 0 0; border: 0; border-top: 1px solid #506175; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -150,13 +157,10 @@
               <g fill="#ffcc00"><use href="#star" x="135" y="30"/><use href="#star" x="165" y="38.04"/><use href="#star" x="186.96" y="60"/><use href="#star" x="195" y="90"/><use href="#star" x="186.96" y="120"/><use href="#star" x="165" y="141.96"/><use href="#star" x="135" y="150"/><use href="#star" x="105" y="141.96"/><use href="#star" x="83.04" y="120"/><use href="#star" x="75" y="90"/><use href="#star" x="83.04" y="60"/><use href="#star" x="105" y="38.04"/></g>
             </svg>European business acquisitions</p>
           <h1 class="hero-title" id="hero-title">New ownership for <span>European industry.</span></h1>
-          <p class="hero-copy">We are two entrepreneurs seeking to acquire established manufacturers and specialist B2B companies in Europe. We lead each acquisition, bring in investors deal by deal and work directly with the management team.</p>
+          <p class="hero-copy">We’re looking to buy and run an established European manufacturer or specialist B2B business. We invite private investors to join us deal by deal.</p>
           <a class="email hero-email" href="mailto:moretynys@protonmail.com">moretynys@protonmail.com</a>
         </div>
-        <figure class="architecture">
-          <img src="assets/fagus-werk.webp" alt="Brick and glass façades of the Fagus factory in Alfeld, Germany" width="1280" height="853" fetchpriority="high">
-          <figcaption><span>Fagus-Werk, Alfeld, Germany</span><span><a href="https://commons.wikimedia.org/wiki/File:Fagus-Werk_MainBuilding_017_3588.jpg">Ludvig14</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" aria-label="Photograph licence: Creative Commons Attribution-ShareAlike 4.0">CC BY-SA 4.0</a> · Cropped, toned</span></figcaption>
-        </figure>
+        <img class="hero-image" src="assets/rolled-steel.webp" alt="Illustrative close-up of the curved layers of a steel coil" width="1280" height="854" fetchpriority="high">
       </div>
     </section>
 
@@ -164,24 +168,34 @@
       <div class="container split">
         <div>
           <p class="eyebrow">Our philosophy</p>
-          <h2 id="perspective-title">Preserve what makes a business valuable. Modernise what holds it back.</h2>
+          <h2 id="perspective-title">Keep the know‑how. Improve how the business runs.</h2>
         </div>
-        <div class="prose">
-          <p>We look for businesses facing succession, a sale or a turnaround. A distinctive product, a trusted name or a skill that took decades to master can be a good reason to buy.</p>
-          <p>We pursue an acquisition when we can see how to strengthen the business. That might mean freeing cash tied up in stock, easing a production bottleneck or taking a proven product to a new market.</p>
-        </div>
+        <ul class="criteria" role="list">
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h15m-4-4 4 4-4 4M21 17H6m4-4-4 4 4 4"/></svg>
+            <div><h3>Why now?</h3><p>An owner seeking a successor, a planned sale or a business needing a turnaround.</p></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8.5 3.5v5c0 4.6-4 7.8-8.5 10-4.5-2.2-8.5-5.4-8.5-10v-5z"/><path d="m8.5 11.8 2.5 2.5 4.7-5"/></svg>
+            <div><h3>What’s worth preserving?</h3><p>A distinctive product, loyal customers or skills built over decades.</p></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5h18M5 16l5-6 4 3 6-8m-5 0h5v5"/></svg>
+            <div><h3>Where can we help?</h3><p>Free up cash tied up in stock, ease a production bottleneck or open a new market.</p></div>
+          </li>
+        </ul>
       </div>
     </section>
 
     <section id="approach" class="section" aria-labelledby="approach-title">
       <div class="container">
         <p class="eyebrow">Our framework</p>
-        <h2 id="approach-title">How we approach an acquisition</h2>
+        <h2 id="approach-title">How we buy and run a business</h2>
         <ol class="framework" role="list">
-          <li><span class="step" aria-hidden="true">01</span><h3>Find the business</h3><p>We meet owners and advisers to understand the business, its customers and the reason for a change of ownership.</p></li>
-          <li><span class="step" aria-hidden="true">02</span><h3>Test the case</h3><p>We examine cash flow, margins and risks, then assess what our skills and those of our network could realistically improve.</p></li>
-          <li><span class="step" aria-hidden="true">03</span><h3>Structure the deal</h3><p>We propose terms and present the plan, risks and capital required. Each prospective investor decides whether to participate.</p></li>
-          <li><span class="step" aria-hidden="true">04</span><h3>Lead as owners</h3><p>After acquisition, we work with management on finances, operations and growth, bringing in specialists where the business needs them.</p></li>
+          <li><span class="step" aria-hidden="true">01</span><h3>Find the business</h3><p>We meet owners and advisers. Why do customers buy? Why sell now?</p></li>
+          <li><span class="step" aria-hidden="true">02</span><h3>Test the case</h3><p>We examine cash flow, margins and risks before deciding what we can improve.</p></li>
+          <li><span class="step" aria-hidden="true">03</span><h3>Structure the deal</h3><p>We share our plan, terms, risks and capital needs with prospective investors.</p></li>
+          <li><span class="step" aria-hidden="true">04</span><h3>Lead as owners</h3><p>We work with management on operations and growth, bringing in specialists as needed.</p></li>
         </ol>
       </div>
     </section>
@@ -189,15 +203,17 @@
     <section id="outlook" class="section" aria-labelledby="outlook-title">
       <div class="container split">
         <div>
-          <p class="eyebrow">Our investment perspective</p>
+          <p class="eyebrow">Where we invest</p>
           <h2 id="outlook-title">European capital for European businesses.</h2>
-          <p class="conviction">We focus exclusively on Europe so that capital earned here can help develop businesses here.</p>
-          <p class="conviction">An experienced operator can spot a defect that a sensor misses. We believe documenting that judgement can help train successors and make industrial automation more effective.</p>
+          <p class="conviction">We invest only in Europe to keep capital and industrial know-how here. A skilled operator’s eye for defects can help train an apprentice or improve an automated inspection.</p>
         </div>
         <div class="network">
-          <h3>A community of private investors</h3>
-          <p>Through private events and educational briefings, we are building a network of entrepreneurs and corporate professionals, including people considering their first private investment.</p>
-          <p>Investing together can make smaller individual commitments possible, depending on the deal. We take responsibility for working with the business. Investors can participate without taking on an operating role.</p>
+          <h3>How you can invest with us</h3>
+          <ul>
+            <li><strong>Meet us.</strong> Our private events and briefings introduce entrepreneurs and corporate professionals to private investing.</li>
+            <li><strong>Choose each deal.</strong> Investing together can allow smaller commitments, including for first-time investors.</li>
+            <li><strong>Leave operations to us.</strong> We work directly with management. Your day-to-day involvement is optional.</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -205,21 +221,21 @@
     <section id="partnership" class="section" aria-labelledby="partnership-title">
       <div class="container">
         <div class="split partner-intro">
-          <div><p class="eyebrow">The partnership</p><h2 id="partnership-title">The founding partners</h2></div>
-          <div class="prose"><p>We both worked as financial controllers at BMW, supporting international markets. We also advise start-ups on strategic finance and cash-flow management.</p></div>
+          <div><p class="eyebrow">Our partnership</p><h2 id="partnership-title">Who we are</h2></div>
+          <div class="prose"><p>We both worked as financial controllers for BMW’s international markets. Today we also help start-ups plan growth and manage cash flow.</p></div>
         </div>
         <div class="partner-list">
           <article class="partner">
-            <img class="partner-portrait partner-portrait--bruno" src="assets/bruno-morety.webp" alt="Bruno Morety" width="960" height="640" loading="lazy" decoding="async">
+            <img class="partner-portrait" src="assets/bruno-morety.webp" alt="Bruno Morety" width="960" height="640" loading="lazy" decoding="async">
             <h3>Bruno Morety</h3>
             <p class="role">Strategy &amp; leadership</p>
-            <p>Bruno translates financial analysis into commercial decisions and works with leadership teams to put them into practice.</p>
+            <p>I help leadership teams use the numbers to decide where to grow and what to prioritise.</p>
           </article>
           <article class="partner">
             <img class="partner-portrait" src="assets/nicolas-nys.webp" alt="Nicolas Nys" width="960" height="640" loading="lazy" decoding="async">
             <h3>Nicolas Nys</h3>
             <p class="role">Finance &amp; performance</p>
-            <p>Nicolas examines cash flow, costs and margins. He tests the assumptions behind each deal and identifies where performance can improve.</p>
+            <p>I test the assumptions behind each deal and look for ways to improve cash flow and margins.</p>
           </article>
         </div>
       </div>
