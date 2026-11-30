@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=3">
   <title>Morety &amp; Nys Partners | European Business Acquisitions</title>
   <meta name="description" content="We seek to buy and run established European manufacturers and specialist B2B businesses. We invite private investors to join us deal by deal.">
   <link rel="canonical" href="https://moretynys.com/">
@@ -58,8 +59,8 @@
     .nav { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid var(--line); }
     .nav-inner, .nav-links, .footer-inner { display: flex; align-items: center; justify-content: space-between; }
     .nav-inner { min-height: 4.5rem; gap: 1rem; }
-    .nav-brand { font-size: 1.35rem; font-weight: 700; color: var(--color-primary); text-decoration: none; letter-spacing: -.055em; white-space: nowrap; }
-    .brand-suffix { font-size: .85em; font-weight: 400; }
+    .nav-brand { display: inline-block; flex: none; color: var(--color-primary); text-decoration: none; }
+    .nav-brand img { display: block; width: clamp(12.5rem, 23vw, 15rem); height: auto; }
     .nav-links { gap: clamp(1rem, 2.5vw, 2.3rem); }
     .nav-links a { font-size: .85rem; font-weight: 600; text-decoration: none; color: var(--color-muted); padding-block: .75rem; }
     .nav-links a:hover, .email:hover { color: var(--color-primary); text-decoration: underline; text-underline-offset: .3em; }
@@ -145,7 +146,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="nav">
     <div class="container nav-inner">
-      <a class="nav-brand" href="#hero">Morety &amp; Nys <span class="brand-suffix">Partners</span></a>
+      <a class="nav-brand" href="#hero"><img src="assets/wordmark.svg" alt="Morety &amp; Nys Partners" width="240" height="24"></a>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#perspective">Philosophy</a>
         <a href="#approach">Framework</a>
