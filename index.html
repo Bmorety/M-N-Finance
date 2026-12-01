@@ -73,7 +73,8 @@
     .hero-pillars li { display: flex; align-items: center; gap: .65rem; font-weight: 550; font-size: 1rem; line-height: 1.35; }
     .hero-pillars svg { width: 1.25rem; height: 1.25rem; flex: none; fill: none; stroke: var(--color-primary); stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
     .hero-conviction { margin: 1.1rem 0 1.35rem; font-weight: 650; font-size: 1.05rem; line-height: 1.45; }
-    .hero-email { display: inline-block; font-size: .97rem; }
+    .hero-email { display: inline-flex; align-items: center; gap: .45rem; font-size: .97rem; font-weight: 550; }
+    .email-icon { width: 1.15rem; height: 1.15rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
     .hero-actions { display:flex; flex-wrap:wrap; align-items:center; gap: .85rem 1.15rem; }
     .hero-report { display:inline-flex; align-items:center; gap:.45rem; color:var(--color-primary); border:1px solid var(--color-primary); padding:.75rem .85rem; text-decoration:none; font-size:.86rem; font-weight:650; }
     .hero-report:hover { background:var(--color-surface-2); }
@@ -201,10 +202,12 @@
     .download:hover { background:#e4ecff; }
     .download svg { width:1.15rem; height:1.15rem; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
     .profile-link { display:inline-flex; align-items:center; gap:.4rem; color:var(--color-primary); font-size:.88rem; text-underline-offset:.2em; margin-top:.7rem; }
-    .profile-link svg { width:1rem; height:1rem; fill:currentColor; }
+    .linkedin-logo { display:block; height:1.05rem; width:auto; flex:none; }
     .contact-section { border-top:1px solid var(--line); background:var(--color-surface-2); }
     .contact-links { display:flex; flex-direction:column; gap:.75rem; align-self:center; font-size:1rem; }
-    .contact-links a { color:var(--color-primary); text-underline-offset:.22em; }
+    .contact-links a { display:inline-flex; align-items:center; gap:.65rem; width:fit-content; max-width:100%; color:var(--color-primary); text-underline-offset:.22em; }
+    .contact-links .linkedin-logo { height:1.2rem; }
+    .footer-email { display:inline-flex; align-items:center; gap:.45rem; }
     .contact-links .profile-link { margin-top:0; }
     @media (max-width: 55rem) {
       .opportunity-grid, .focus-grid.four { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -272,10 +275,10 @@
           <ul class="hero-pillars" role="list">
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4 3.4 7.1 8 9 4.6-1.9 8-5 8-9V6l-8-3Z"/><path d="m8.5 12 2.3 2.3 4.7-5"/></svg>Long-term ownership</li>
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 16v-5m6 5V7m6 9V4"/><path d="m4 8 5-4 4 1 5-3"/></svg>Financial discipline</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/><rect x="10" y="10" width="4" height="4"/></svg>Industrial innovation</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V9m18 10V9M3 11c4-5 14-5 18 0M3 14h18M8 8v6m8-6v6M1.5 19h4m13 0h4"/></svg>Bridging industrial heritage and startup innovation</li>
           </ul>
           <p class="hero-conviction">For a more competitive Europe.</p>
-          <div class="hero-actions"><a class="email hero-email" href="mailto:moretynys@protonmail.com">moretynys@protonmail.com</a><a class="hero-report" href="output/pdf/european-succession-opportunity.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download research brief</a></div>
+          <div class="hero-actions"><a class="email hero-email" href="mailto:moretynys@protonmail.com"><svg class="email-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 6 9 7 9-7"/></svg>Contact by email</a><a class="hero-report" href="output/pdf/european-succession-opportunity.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download research brief</a></div>
         </div>
         <img class="hero-image" src="assets/workshop-drawing.webp" alt="Illustration of two people reviewing a technical drawing at a workshop bench" width="760" height="502" fetchpriority="high">
       </div>
@@ -412,7 +415,7 @@
             <img class="partner-portrait" src="assets/bruno-morety.webp?v=stone-merino" alt="Bruno Morety" width="960" height="640" loading="lazy" decoding="async">
             <h3>Bruno Morety</h3>
             <p class="role">Growth Strategy &amp; Ecosystem Development</p>
-            <a class="profile-link" href="https://www.linkedin.com/in/brunomorety" target="_blank" rel="noopener" aria-label="Bruno Morety on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM2 9h4v13H2zM9 9h4v2c1-1.5 2.4-2.3 4.2-2.3 3.4 0 4.8 2 4.8 5.5V22h-4v-7c0-1.7-.7-2.7-2.2-2.7s-2.8 1.1-2.8 3V22H9z"/></svg>LinkedIn</a>
+            <a class="profile-link" href="https://www.linkedin.com/in/brunomorety" target="_blank" rel="noopener" aria-label="Bruno Morety on LinkedIn"><img class="linkedin-logo" src="assets/LI-In-Bug.png" alt="" width="635" height="540">LinkedIn</a>
             <h4>Experience</h4>
             <dl>
               <dt>BMW Motorrad · 5 years</dt>
@@ -431,7 +434,7 @@
             <img class="partner-portrait" src="assets/nicolas-nys.webp" alt="Nicolas Nÿs" width="960" height="640" loading="lazy" decoding="async">
             <h3>Nicolas Nÿs</h3>
             <p class="role">Financial Strategy &amp; Efficiency</p>
-            <a class="profile-link" href="https://www.linkedin.com/in/nicolasnys19" target="_blank" rel="noopener" aria-label="Nicolas Nÿs on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM2 9h4v13H2zM9 9h4v2c1-1.5 2.4-2.3 4.2-2.3 3.4 0 4.8 2 4.8 5.5V22h-4v-7c0-1.7-.7-2.7-2.2-2.7s-2.8 1.1-2.8 3V22H9z"/></svg>LinkedIn</a>
+            <a class="profile-link" href="https://www.linkedin.com/in/nicolasnys19" target="_blank" rel="noopener" aria-label="Nicolas Nÿs on LinkedIn"><img class="linkedin-logo" src="assets/LI-In-Bug.png" alt="" width="635" height="540">LinkedIn</a>
             <h4>Experience</h4>
             <dl>
               <dt>BMW Group · Since June 2017</dt>
@@ -450,13 +453,20 @@
       </div>
     </section>
     <section id="contact" class="section contact-section" aria-labelledby="contact-title">
-      <div class="container split"><div><p class="eyebrow">Contact</p><h2 id="contact-title">Building the next chapter.</h2><p class="section-lead">For business owners, succession advisers, and strategic or financial partners.</p></div><div class="contact-links"><a href="mailto:moretynys@protonmail.com">moretynys@protonmail.com</a><a href="https://www.linkedin.com/in/brunomorety" target="_blank" rel="noopener">Bruno Morety · LinkedIn</a><a href="https://www.linkedin.com/in/nicolasnys19" target="_blank" rel="noopener">Nicolas Nÿs · LinkedIn</a></div></div>
+      <div class="container split">
+        <div><p class="eyebrow">Contact</p><h2 id="contact-title">Building the next chapter.</h2><p class="section-lead">For business owners, succession advisers, and strategic or financial partners.</p></div>
+        <div class="contact-links">
+          <a href="mailto:moretynys@protonmail.com"><svg class="email-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 6 9 7 9-7"/></svg>moretynys@protonmail.com</a>
+          <a href="https://www.linkedin.com/in/brunomorety" target="_blank" rel="noopener" aria-label="Bruno Morety on LinkedIn"><img class="linkedin-logo" src="assets/LI-In-Bug.png" alt="" width="635" height="540">Bruno Morety</a>
+          <a href="https://www.linkedin.com/in/nicolasnys19" target="_blank" rel="noopener" aria-label="Nicolas Nÿs on LinkedIn"><img class="linkedin-logo" src="assets/LI-In-Bug.png" alt="" width="635" height="540">Nicolas Nÿs</a>
+        </div>
+      </div>
     </section>
   </main>
   <footer class="footer">
     <div class="container footer-inner">
       <span>© 2026 Morety &amp; Nys Partners</span>
-      <a class="email" href="mailto:moretynys@protonmail.com">moretynys@protonmail.com</a>
+      <a class="email footer-email" href="mailto:moretynys@protonmail.com"><svg class="email-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 6 9 7 9-7"/></svg>moretynys@protonmail.com</a>
     </div>
   </footer>
 </body>
