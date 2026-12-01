@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=3">
   <title>Morety &amp; Nys Partners | European Business Acquisitions</title>
-  <meta name="description" content="An entrepreneur-led European investment partnership focused on business acquisitions, active ownership and deal-by-deal co-investment.">
+  <meta name="description" content="Long-term entrepreneurial ownership for European SMEs. We seek to acquire, strengthen and internationalise established businesses through financial discipline and industrial innovation.">
   <link rel="canonical" href="https://moretynys.com/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_GB">
   <meta property="og:url" content="https://moretynys.com/">
   <meta property="og:site_name" content="Morety &amp; Nys Partners">
   <meta property="og:title" content="Morety &amp; Nys Partners | European Business Acquisitions">
-  <meta property="og:description" content="An entrepreneur-led European investment partnership focused on business acquisitions, active ownership and deal-by-deal co-investment.">
+  <meta property="og:description" content="Long-term entrepreneurial ownership for European SMEs. We seek to acquire, strengthen and internationalise established businesses through financial discipline and industrial innovation.">
   <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#ffffff">
   <style>
@@ -70,6 +70,10 @@
     .hero-title span { display: block; color: var(--color-primary); }
     .hero-copy { color: var(--color-muted); margin: 1.35rem 0 1.45rem; max-width: 35rem; font-size: clamp(1.05rem, 1.45vw, 1.18rem); line-height: 1.5; }
     .hero-email { display: inline-block; font-size: .97rem; }
+    .hero-actions { display:flex; flex-wrap:wrap; align-items:center; gap: .85rem 1.15rem; }
+    .hero-report { display:inline-flex; align-items:center; gap:.45rem; color:var(--color-primary); border:1px solid var(--color-primary); padding:.75rem .85rem; text-decoration:none; font-size:.86rem; font-weight:650; }
+    .hero-report:hover { background:var(--color-surface-2); }
+    .hero-report svg { width:1rem; height:1rem; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
     .eyebrow { display: flex; align-items: center; gap: .7rem; color: var(--color-primary); font-size: .72rem; line-height: 1.4; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 1.1rem; }
     .eu-flag { flex: none; width: 1.8rem; height: 1.2rem; }
     .hero-image { display: block; width: 100%; height: auto; }
@@ -130,7 +134,77 @@
     .partner li::marker { color: var(--color-primary); }
     .footer { background: var(--color-surface-2); border-top: 1px solid var(--line); }
     .footer-inner { gap: 1rem 2rem; flex-wrap: wrap; padding-block: 1.75rem; color: var(--color-muted); font-size: .88rem; }
+    .section-lead { max-width: 46rem; margin-top: 1rem; color: var(--color-muted); }
+    .metrics { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(1.2rem,4vw,3rem); margin-top: 2.4rem; }
+    .metric { border-top: 2px solid var(--color-primary); padding-top: 1.1rem; }
+    .metric strong { display: block; font-size: clamp(2.4rem,5.4vw,4.7rem); line-height: 1; letter-spacing: -.065em; color: var(--color-primary); font-weight: 600; }
+    .metric p { margin-top: .75rem; font-size: 1rem; line-height: 1.45; }
+    .source { display: inline-block; font-size: .78rem; color: var(--color-muted); margin-top: .65rem; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+    .source:hover { color: var(--color-primary); }
+    .thesis-note { margin-top: 2.2rem; padding-left: 1rem; border-left: 2px solid var(--color-primary); max-width: 52rem; font-size: 1.1rem; font-weight: 550; }
+    #outlook .section-lead { color: #dee6f0; }
+    .opportunity-grid { display:grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(1.1rem,3vw,2.4rem); margin-top: 2.4rem; }
+    .opportunity-grid article { border-top: 1px solid #506175; padding-top: 1rem; }
+    .opportunity-grid svg { width: 2rem; height: 2rem; stroke: #b2cbff; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; margin-bottom: .75rem; }
+    .opportunity-grid h3 { font-size: 1.2rem; letter-spacing: -.025em; }
+    .opportunity-grid p { color: #dee6f0; font-size: 1rem; line-height: 1.45; margin-top: .6rem; }
+    .policy-list { border-top: 1px solid #506175; padding-top: 1.3rem; margin-top: 2.5rem; display:grid; grid-template-columns: .65fr 1.35fr; gap: 1.5rem; }
+    .policy-list h3 { font-size: 1.3rem; }
+    .policy-list ul { display: grid; gap: .8rem; list-style:none; padding: 0; }
+    .policy-list li { display:grid; grid-template-columns: 3.2rem 1fr; gap: .75rem; font-size: .95rem; line-height: 1.4; }
+    .policy-list time { color:#b2cbff; font-weight: 600; }
+    .policy-list a { text-decoration: underline; text-underline-offset: .2em; text-decoration-color: #506175; }
+    .policy-list a:hover { text-decoration-color: #fff; }
+    .policy-list small { display:block; color:#b2cbff; margin-top: .2rem; font-size: .79rem; }
+    .funding-layout { display:grid; grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr); gap: clamp(2rem,6vw,5rem); }
+    .instrument-types { display:grid; grid-template-columns: repeat(2,1fr); gap: .9rem; margin-top: 1.5rem; }
+    .instrument-types span { border-top: 1px solid var(--line); padding-top: .65rem; font-size: .94rem; font-weight: 600; }
+    .country-grid { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 1.5rem; }
+    .country { border-top: 1px solid var(--line); padding: .8rem 0 1rem; }
+    .country-name { display:flex; align-items:center; gap: .65rem; font-size: 1rem; font-weight: 650; margin-bottom: .4rem; }
+    .flag { display:inline-block; width: 1.65rem; height: 1.1rem; flex:none; border: 1px solid #b9c5d6; }
+    .country p { font-size: .9rem; color: var(--color-muted); line-height: 1.4; }
+    .country a { color: var(--color-primary); font-weight: 600; text-decoration: none; }
+    .country a:hover { text-decoration: underline; }
+    .country.eu { grid-column: 1/-1; }
+    .country-note { margin-top: .9rem; color: var(--color-muted); font-size:.79rem; line-height: 1.45; }
+    .secondary-markets { border-top: 1px solid var(--line); padding-top: .9rem; margin-top: .5rem; }
+    .secondary-markets > p { font-size: .78rem; color: var(--color-muted); text-transform: uppercase; letter-spacing: .075em; font-weight: 650; margin-bottom: .65rem; }
+    .market-tags { display: flex; flex-wrap: wrap; gap: .6rem 1.1rem; }
+    .market-tags span { display: flex; align-items: center; gap: .38rem; font-size: .86rem; }
+    .market-tags .flag { width: 1.3rem; height: .87rem; }
+    #perspective .value-grid { grid-template-columns: repeat(3,minmax(0,1fr)); margin-top: 2rem; }
+    .philosophy-intro { display:grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: end; }
+    .philosophy-intro .section-lead { margin: 0; }
+    .market-facts { display:grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: 1.3rem; }
+    .market-facts strong { font-size: clamp(1.8rem,4.5vw,3.2rem); color: var(--color-primary); letter-spacing:-.055em; font-weight: 600; }
+    .market-facts p { font-size: .93rem; color: var(--color-muted); line-height: 1.4; }
+    .focus-grid.four { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1.5rem; }
+    .focus-grid.four h3 { font-size: 1.18rem; }
+    .focus-grid.four p { font-size: .95rem; }
+    .ownership-note { border-top: 1px solid var(--line); padding-top: 1.2rem; margin-top: 2rem; display:flex; flex-wrap:wrap; gap:.65rem 1.9rem; color:var(--color-muted); font-size:.95rem; }
+    .ownership-note strong { color:var(--color-dark); }
+    .framework .highlight .step { background:var(--color-primary); border-color:var(--color-primary); color:#fff; }
+    .framework .highlight h3 { color:var(--color-primary); }
+    .framework-example { margin-top: 2.1rem; border-top: 1px solid var(--line); padding-top: 1.2rem; display: grid; grid-template-columns: minmax(0,.78fr) minmax(0,1.22fr); gap: 1.5rem; }
+    .framework-example h3 { font-size:1.28rem; }
+    .framework-example p { font-size: .96rem; color: var(--color-muted); line-height: 1.5; }
+    .report-panel { background:var(--color-primary); color:white; padding:clamp(1.6rem,4.5vw,3rem); display:grid; grid-template-columns:1fr auto; align-items:center; gap:1.6rem; margin-top:2.5rem; }
+    .report-panel .eyebrow { color:#d5e3ff; margin-bottom:.55rem; }
+    .report-panel h3 { font-size:clamp(1.6rem,3vw,2.35rem); }
+    .report-panel p { margin-top:.65rem; color:#e4ecff; font-size:.95rem; max-width:37rem; }
+    .download { display:inline-flex; align-items:center; justify-content:center; gap:.6rem; font-weight:650; font-size:.9rem; background:#fff; color:var(--color-primary); padding:.9rem 1.15rem; text-decoration:none; white-space:nowrap; }
+    .download:hover { background:#e4ecff; }
+    .download svg { width:1.15rem; height:1.15rem; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+    .profile-link { display:inline-flex; align-items:center; gap:.4rem; color:var(--color-primary); font-size:.88rem; text-underline-offset:.2em; margin-top:.7rem; }
+    .profile-link svg { width:1rem; height:1rem; fill:currentColor; }
+    .contact-section { border-top:1px solid var(--line); background:var(--color-surface-2); }
+    .contact-links { display:flex; flex-direction:column; gap:.75rem; align-self:center; font-size:1rem; }
+    .contact-links a { color:var(--color-primary); text-underline-offset:.22em; }
+    .contact-links .profile-link { margin-top:0; }
     @media (max-width: 55rem) {
+      .opportunity-grid, .focus-grid.four { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .funding-layout { grid-template-columns:1fr; }
       .hero-layout { gap: 2rem; }
       .framework { grid-template-columns: 1fr; gap: 0; }
       .framework li, .framework li:last-child { padding: 0 0 1.5rem 3rem; }
@@ -143,13 +217,23 @@
     @media (max-width: 44rem) {
       html { scroll-padding-top: 7.25rem; }
       .nav-inner { display: block; padding-top: .7rem; }
-      .nav-links { gap: .25rem .65rem; justify-content: space-between; flex-wrap: wrap; }
-      .nav-links a { font-size: .78rem; }
+      .nav-links { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 .6rem; }
+      .nav-links a { font-size: .78rem; padding-block:.45rem; }
       .hero-layout, .split, .partner-list { grid-template-columns: 1fr; gap: 1.65rem; }
       .hero-layout { padding-block: 2.5rem; min-height: auto; }
       .hero-title { font-size: clamp(2.8rem, 9.5vw, 4rem); }
       .focus-grid { grid-template-columns: 1fr; gap: 1.35rem; }
       .network { padding: 1.45rem 0 0; border: 0; border-top: 1px solid #506175; }
+      .metrics { grid-template-columns:1fr; gap:1.15rem; }
+      .metric { display:grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap:.4rem 1rem; align-items:center; }
+      .metric strong { font-size:2.65rem; grid-row:1/3; }
+      .metric p, .metric .source { margin-top:0; }
+      .policy-list, .philosophy-intro, .framework-example, .report-panel { grid-template-columns:1fr; }
+      .report-panel .download { justify-self:start; }
+      #perspective .value-grid { grid-template-columns:1fr; gap:1.5rem; }
+      .country-grid { gap:0 1rem; }
+      .opportunity-grid { gap:1.3rem; }
+      .focus-grid.four { grid-template-columns:1fr 1fr; gap:1.2rem; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
@@ -160,11 +244,12 @@
     <div class="container nav-inner">
       <a class="nav-brand" href="#hero"><img src="assets/wordmark.svg" alt="Morety &amp; Nys Partners" width="240" height="24"></a>
       <nav class="nav-links" aria-label="Main navigation">
+        <a href="#challenge">Opportunity</a>
         <a href="#perspective">Philosophy</a>
         <a href="#focus">Focus</a>
         <a href="#approach">Framework</a>
-        <a href="#outlook">Community</a>
         <a href="#partnership">Partners</a>
+        <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
@@ -178,101 +263,133 @@
               <path fill="#003399" d="M0 0h270v180H0z"/>
               <g fill="#ffcc00"><use href="#star" x="135" y="30"/><use href="#star" x="165" y="38.04"/><use href="#star" x="186.96" y="60"/><use href="#star" x="195" y="90"/><use href="#star" x="186.96" y="120"/><use href="#star" x="165" y="141.96"/><use href="#star" x="135" y="150"/><use href="#star" x="105" y="141.96"/><use href="#star" x="83.04" y="120"/><use href="#star" x="75" y="90"/><use href="#star" x="83.04" y="60"/><use href="#star" x="105" y="38.04"/></g>
             </svg>European business acquisitions</p>
-          <h1 class="hero-title" id="hero-title">Entrepreneurial ownership for <span>European businesses.</span></h1>
-          <p class="hero-copy">We seek to acquire and develop established European businesses with untapped potential. We combine commercial and financial expertise, active ownership and deal-by-deal co-investment.</p>
-          <a class="email hero-email" href="mailto:moretynys@protonmail.com">moretynys@protonmail.com</a>
+          <h1 class="hero-title" id="hero-title">Entrepreneurial ownership for <span>European SMEs.</span></h1>
+          <p class="hero-copy">We seek to acquire, strengthen and internationalise established European businesses. Long-term ownership, financial discipline and industrial innovation for a more competitive Europe.</p>
+          <div class="hero-actions"><a class="email hero-email" href="mailto:moretynys@protonmail.com">moretynys@protonmail.com</a><a class="hero-report" href="output/pdf/european-succession-opportunity.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download research brief</a></div>
         </div>
         <img class="hero-image" src="assets/workshop-drawing.webp" alt="Illustration of two people reviewing a technical drawing at a workshop bench" width="760" height="502" fetchpriority="high">
       </div>
     </section>
 
+    <section id="challenge" class="section" aria-labelledby="challenge-title">
+      <div class="container">
+        <p class="eyebrow">The challenge</p>
+        <h2 id="challenge-title">A generation of businesses at a turning point.</h2>
+        <p class="section-lead">Europe's economic strength rests on its small and medium-sized businesses. As owners retire, valuable expertise, jobs and productive capabilities risk being lost.</p>
+        <div class="metrics">
+          <article class="metric"><strong>99.8%</strong><p>of EU businesses are SMEs.</p><a class="source" href="https://publications.jrc.ec.europa.eu/repository/handle/JRC147223" target="_blank" rel="noopener">European Commission · 2025/26</a></article>
+          <article class="metric"><strong>109,000</strong><p>German SMEs seeking succession annually through 2029.</p><a class="source" href="https://www.kfw.de/%C3%9Cber-die-KfW/Newsroom/Aktuelles/News-Details_876800.html" target="_blank" rel="noopener">KfW Research · Jan 2026</a></article>
+          <article class="metric"><strong>114,000</strong><p>German SMEs planning closure annually through 2029.</p><a class="source" href="https://www.kfw.de/%C3%9Cber-die-KfW/Newsroom/Aktuelles/News-Details_876800.html" target="_blank" rel="noopener">KfW Research · Jan 2026</a></article>
+        </div>
+        <p class="thesis-note">We believe the next generation of European entrepreneurs can turn this succession challenge into renewed industrial strength.</p>
+      </div>
+    </section>
+
+    <section id="outlook" class="section" aria-labelledby="outlook-title">
+      <div class="container">
+        <p class="eyebrow">The opportunity</p>
+        <h2 id="outlook-title">Europe is changing. So are the opportunities.</h2>
+        <p class="section-lead">A generational transition coincides with a renewed emphasis on European productive capacity, investment and innovation.</p>
+        <div class="opportunity-grid">
+          <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h15m-4-4 4 4-4 4M21 17H6m4-4-4 4 4 4"/></svg><h3>Business succession</h3><p>Established know-how and customer relationships need new ownership.</p></article>
+          <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8.5 3.5v5c0 4.6-4 7.8-8.5 10-4.5-2.2-8.5-5.4-8.5-10v-5z"/><path d="m8.5 11.8 2.5 2.5 4.7-5"/></svg><h3>Economic sovereignty</h3><p>Preserve European productive assets and resilient industrial supply chains.</p></article>
+          <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 16V9h3v7m3 0V6h3v10m3 0V3h3v13"/></svg><h3>Capital mobilisation</h3><p>Leverage public financing instruments and private capital for productive investment.</p></article>
+          <article><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/><rect x="10" y="10" width="4" height="4"/></svg><h3>Deep-tech innovation</h3><p>Connect industrial capabilities with Europe's emerging hardware and deep-tech ecosystem.</p></article>
+        </div>
+        <div class="policy-list">
+          <h3>A changing policy landscape</h3>
+          <ul>
+            <li><time>2025</time><div><a href="https://finance.ec.europa.eu/publications/savings-and-investments-union-strategy-enhance-financial-opportunities-eu-citizens-and-businesses_en" target="_blank" rel="noopener">Savings and Investments Union</a><small>Strategy · Mobilising savings for productive investment.</small></div></li>
+            <li><time>2026</time><div><a href="https://employment-social-affairs.ec.europa.eu/news/commission-proposes-industrial-accelerator-act-strengthen-industry-and-create-jobs-europe-2026-03-04_en" target="_blank" rel="noopener">Industrial Accelerator Act</a><small>Proposal · Targeted European manufacturing preferences.</small></div></li>
+            <li><time>2026</time><div><a href="https://single-market-economy.ec.europa.eu/publications/commission-recommendation-facilitate-transfer-small-and-medium-sized-enterprises_en" target="_blank" rel="noopener">SME Business Transfer Recommendation</a><small>Recommendation · Financing, tax and cross-border transfer conditions.</small></div></li>
+            <li><time>2026</time><div><a href="https://public-buyers-community.ec.europa.eu/public-procurement-act" target="_blank" rel="noopener">Public Procurement Act</a><small>Proposal · European preference criteria and economic resilience.</small></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+      <symbol id="flag-de" viewBox="0 0 30 20"><path fill="#151515" d="M0 0h30v20H0z"/><path fill="#d00" d="M0 6.67h30v13.33H0z"/><path fill="#ffce00" d="M0 13.33h30V20H0z"/></symbol>
+      <symbol id="flag-fr" viewBox="0 0 30 20"><path fill="#fff" d="M0 0h30v20H0z"/><path fill="#002395" d="M0 0h10v20H0z"/><path fill="#ed2939" d="M20 0h10v20H20z"/></symbol>
+      <symbol id="flag-es" viewBox="0 0 30 20"><path fill="#aa151b" d="M0 0h30v20H0z"/><path fill="#f1bf00" d="M0 5h30v10H0z"/></symbol>
+      <symbol id="flag-be" viewBox="0 0 30 20"><path fill="#fae042" d="M0 0h30v20H0z"/><path fill="#111" d="M0 0h10v20H0z"/><path fill="#ed2939" d="M20 0h10v20H20z"/></symbol>
+      <symbol id="flag-at" viewBox="0 0 30 20"><path fill="#ed2939" d="M0 0h30v20H0z"/><path fill="#fff" d="M0 6.67h30v6.66H0z"/></symbol>
+      <symbol id="flag-it" viewBox="0 0 30 20"><path fill="#fff" d="M0 0h30v20H0z"/><path fill="#009246" d="M0 0h10v20H0z"/><path fill="#ce2b37" d="M20 0h10v20H20z"/></symbol>
+      <symbol id="flag-nl" viewBox="0 0 30 20"><path fill="#fff" d="M0 0h30v20H0z"/><path fill="#ae1c28" d="M0 0h30v6.67H0z"/><path fill="#21468b" d="M0 13.33h30V20H0z"/></symbol>
+      <symbol id="flag-ch" viewBox="0 0 30 20"><path fill="#d52b1e" d="M0 0h30v20H0z"/><path fill="#fff" d="M13 4h4v4h4v4h-4v4h-4v-4h-4V8h4z"/></symbol>
+      <symbol id="flag-uk" viewBox="0 0 30 20"><path fill="#012169" d="M0 0h30v20H0z"/><path stroke="white" stroke-width="4" d="m0 0 30 20M30 0 0 20"/><path stroke="#c8102e" stroke-width="1.5" d="m0 0 30 20M30 0 0 20"/><path stroke="white" stroke-width="6" d="M15 0v20M0 10h30"/><path stroke="#c8102e" stroke-width="3.5" d="M15 0v20M0 10h30"/></symbol>
+      <symbol id="flag-eu" viewBox="0 0 270 180"><path fill="#003399" d="M0 0h270v180H0z"/><g fill="#ffcc00"><use href="#star" x="135" y="30"/><use href="#star" x="165" y="38.04"/><use href="#star" x="186.96" y="60"/><use href="#star" x="195" y="90"/><use href="#star" x="186.96" y="120"/><use href="#star" x="165" y="141.96"/><use href="#star" x="135" y="150"/><use href="#star" x="105" y="141.96"/><use href="#star" x="83.04" y="120"/><use href="#star" x="75" y="90"/><use href="#star" x="83.04" y="60"/><use href="#star" x="105" y="38.04"/></g></symbol>
+    </svg>
+
+    <section id="financing" class="section" aria-labelledby="financing-title">
+      <div class="container">
+        <div class="funding-layout">
+          <div>
+            <p class="eyebrow">The European advantage</p>
+            <h2 id="financing-title">Leveraging Europe's investment instruments.</h2>
+            <p class="section-lead">We leverage eligible financing and incentive programmes to structure acquisitions and fund subsequent development. Our initial focus is Germany, France, Spain and Belgium, reflecting our language capabilities.</p>
+            <div class="instrument-types"><span>Acquisition loans</span><span>Credit guarantees</span><span>Tax incentives</span><span>Modernisation grants</span></div>
+          </div>
+          <div>
+            <div class="country-grid">
+              <article class="country eu"><h3 class="country-name"><svg class="flag" aria-hidden="true"><use href="#flag-eu"/></svg>European Union</h3><p><a href="https://single-market-economy.ec.europa.eu/access-finance/investeu/investeu-fund-sme-window_en" target="_blank" rel="noopener">InvestEU / EIF</a> · SME financing guarantees</p></article>
+              <article class="country"><h3 class="country-name"><svg class="flag" aria-hidden="true"><use href="#flag-de"/></svg>Germany</h3><p><a href="https://www.kfw.de/inlandsfoerderung/Unternehmen/Gr%C3%BCndung-und-Nachfolge/F%C3%B6rderprodukte/ERP-F%C3%B6rderkredit-Gr%C3%BCndung-und-Nachfolge-(077)/" target="_blank" rel="noopener">KfW 077 / 067</a> · <a href="https://www.lfa.de/website/de/foerderangebote/gruendung-wachstum/index.php" target="_blank" rel="noopener">LfA</a><br>Succession and start-up financing</p></article>
+              <article class="country"><h3 class="country-name"><svg class="flag" aria-hidden="true"><use href="#flag-fr"/></svg>France</h3><p><a href="https://www.bpifrance.fr/nos-priorites/le-plan-transmission-pme-eti" target="_blank" rel="noopener">Bpifrance Transmission</a><br>Acquisition loans and guarantees</p></article>
+              <article class="country"><h3 class="country-name"><svg class="flag" aria-hidden="true"><use href="#flag-es"/></svg>Spain</h3><p><a href="https://igape.gal/es/ayudas/ultimas-ayudas/axuda/959" target="_blank" rel="noopener">IGAPE (Galicia)</a><br>Succession loans · 2026 call; monitor renewal</p></article>
+              <article class="country"><h3 class="country-name"><svg class="flag" aria-hidden="true"><use href="#flag-be"/></svg>Belgium</h3><p><a href="https://www.pmv.eu/product/cofinanciering/" target="_blank" rel="noopener">PMV</a> · <a href="https://www.wallonie-entreprendre.be/fr/actualites/financement/reprise-dentreprise-comment-we-facilite-lacces-au-financement/" target="_blank" rel="noopener">Wallonie Entreprendre</a><br>Acquisition co-financing</p></article>
+            </div>
+            <div class="secondary-markets"><p>Additional markets we study</p><div class="market-tags">
+              <span><svg class="flag" aria-hidden="true"><use href="#flag-at"/></svg>Austria · aws</span><span><svg class="flag" aria-hidden="true"><use href="#flag-it"/></svg>Italy · Invitalia</span><span><svg class="flag" aria-hidden="true"><use href="#flag-nl"/></svg>Netherlands · BMKB</span><span><svg class="flag" aria-hidden="true"><use href="#flag-ch"/></svg>Switzerland</span><span><svg class="flag" aria-hidden="true"><use href="#flag-uk"/></svg>United Kingdom</span>
+            </div></div>
+            <p class="country-note">Illustrative public instruments under review; eligibility and availability vary. No institutional affiliation or funding commitment is implied.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="perspective" class="section" aria-labelledby="perspective-title">
-      <div class="container split">
-        <div>
-          <p class="eyebrow">Our investment philosophy</p>
-          <h2 id="perspective-title">Preserving value. Building competitiveness.</h2>
-          <p class="philosophy-example">Europe has established businesses with distinctive products, industrial expertise and strong customer relationships. We see opportunities to strengthen them through commercial growth, financial discipline and targeted modernisation.</p>
-          <p class="philosophy-example">We adopt technology where it makes economic sense. Capturing industrial know-how today can also support future applications of automation and physical AI.</p>
+      <div class="container">
+        <div class="philosophy-intro">
+          <div><p class="eyebrow">Our philosophy</p><h2 id="perspective-title">Preserving value. Building competitiveness.</h2></div>
+          <p class="section-lead">We believe combining established industrial expertise with a new generation of entrepreneurs and breakthrough technologies can renew Europe's productive strength. We invest with a long-term perspective.</p>
         </div>
         <div class="value-grid">
-          <div class="value-column">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8.5 3.5v5c0 4.6-4 7.8-8.5 10-4.5-2.2-8.5-5.4-8.5-10v-5z"/><path d="m8.5 11.8 2.5 2.5 4.7-5"/></svg>
-            <h3>What we preserve</h3>
-            <ul><li>Brands and reputation</li><li>Industrial know-how</li><li>Customer relationships</li><li>Product expertise</li></ul>
-          </div>
-          <div class="value-column">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5h18M5 16l5-6 4 3 6-8m-5 0h5v5"/></svg>
-            <h3>What we develop</h3>
-            <ul><li>Commercial growth</li><li>Operational efficiency</li><li>Financial performance</li><li>Digital capabilities</li></ul>
-          </div>
+          <div class="value-column"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5h18M5 16l5-6 4 3 6-8m-5 0h5v5"/></svg><h3>Financial performance</h3><ul><li>Revenue growth</li><li>Operational efficiency</li><li>Profitability and cash flow</li></ul></div>
+          <div class="value-column"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7h14M5 17h14"/></svg><h3>European expansion</h3><ul><li>Cross-border market entry</li><li>Commercial partnerships</li><li>International distribution</li></ul></div>
+          <div class="value-column"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/><rect x="10" y="10" width="4" height="4"/></svg><h3>Applied innovation</h3><ul><li>Deep-tech and hardware startup synergies</li><li>Automation and industrial software</li><li>Technology adoption with measurable returns</li></ul></div>
         </div>
+        <div class="market-facts"><div><strong>450 million</strong><p>people in Europe's Single Market.</p><a class="source" href="https://single-market-economy.ec.europa.eu/single-market/strategy_en" target="_blank" rel="noopener">European Commission · Single Market Strategy</a></div><div><strong>32%</strong><p>of European venture capital funding went to deep tech in 2025.</p><a class="source" href="https://dealroom.co/reports/the-european-deep-tech-report-2026/" target="_blank" rel="noopener">Dealroom · European Deep Tech Report 2026</a></div></div>
       </div>
     </section>
 
     <section id="focus" class="section" aria-labelledby="focus-title">
       <div class="container">
         <p class="eyebrow">Our investment focus</p>
-        <h2 id="focus-title">Businesses with something worth building on.</h2>
-        <div class="focus-grid">
-          <article>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l6 3V6l6 4V3h4v18zM7 17h2m3 0h2m3 0h2"/></svg>
-            <h3>Business profile</h3>
-            <ul><li>Established manufacturers</li><li>Specialist B2B businesses</li><li>Distinctive product brands</li></ul>
-          </article>
-          <article>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h15m-4-4 4 4-4 4M21 17H6m4-4-4 4 4 4"/></svg>
-            <h3>Acquisition situations</h3>
-            <ul><li>Owner succession</li><li>Strategic divestments</li><li>Turnaround opportunities</li></ul>
-          </article>
-          <article>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7h14M5 17h14"/></svg>
-            <h3>Geography</h3>
-            <p>European businesses, with opportunities to grow at home and in international markets.</p>
-          </article>
+        <h2 id="focus-title">Established capabilities. New potential.</h2>
+        <p class="section-lead">Our priority is European SMEs with proven capabilities, succession needs or a clear route to improved performance.</p>
+        <div class="focus-grid four">
+          <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l6 3V6l6 4V3h4v18zM7 17h2m3 0h2m3 0h2"/></svg><h3>Precision manufacturing</h3><p>CNC machining, metalworking and specialist components.</p></article>
+          <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 17V7h12v10M9 7V3h6v4M9 12h6m-3-3v6"/></svg><h3>Industrial technology</h3><p>Machinery, tooling and industrial automation.</p></article>
+          <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 8 9-5 9 5v8l-9 5-9-5V8Zm0 0 9 5 9-5m-9 5v8"/></svg><h3>Specialist B2B</h3><p>Technical products, industrial services and distribution.</p></article>
+          <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8v3h18V8L12 3ZM5 11v9m5-9v9m4-9v9m5-9v9M3 21h18"/></svg><h3>Heritage businesses</h3><p>Established brands and specialised craftsmanship.</p></article>
         </div>
+        <div class="ownership-note"><span><strong>Ownership:</strong> Control preferred; selective minority investments.</span><span><strong>Horizon:</strong> Long term.</span><span><strong>Geography:</strong> EU-first; also UK and Switzerland.</span></div>
       </div>
     </section>
 
     <section id="approach" class="section" aria-labelledby="approach-title">
       <div class="container">
         <p class="eyebrow">Our framework</p>
-        <h2 id="approach-title">From opportunities to shared ownership.</h2>
+        <h2 id="approach-title">From succession to renewed competitiveness.</h2>
         <ol class="framework" role="list">
-          <li><span class="step" aria-hidden="true">01</span><h3>Identify</h3><p>Find European businesses with established strengths and identifiable opportunities for improvement.</p></li>
-          <li><span class="step" aria-hidden="true">02</span><h3>Evaluate</h3><p>Assess the financial position, commercial potential and risks. Develop a plan for creating value.</p></li>
-          <li class="community-step"><span class="step" aria-hidden="true">03</span><h3>Present &amp; educate</h3><p>Present selected opportunities to our community. Use real business cases to help first-time investors understand valuation, ownership and risk.</p></li>
-          <li><span class="step" aria-hidden="true">04</span><h3>Acquire</h3><p>Structure the transaction and bring together the capital needed from participating investors, where appropriate.</p></li>
-          <li><span class="step" aria-hidden="true">05</span><h3>Develop</h3><p>Take an active ownership role alongside management to improve performance and pursue growth.</p></li>
+          <li><span class="step" aria-hidden="true">01</span><h3>Identify</h3><p>Find succession, divestment and transformation opportunities with valuable industrial know-how.</p></li>
+          <li><span class="step" aria-hidden="true">02</span><h3>Evaluate</h3><p>Assess financial fundamentals, European expansion potential and possible deep-tech startup synergies before acquisition.</p></li>
+          <li class="highlight"><span class="step" aria-hidden="true">03</span><h3>Structure</h3><p>Leverage eligible national and European incentives, acquisition loans, guarantees, seller financing and aligned capital partners.</p></li>
+          <li><span class="step" aria-hidden="true">04</span><h3>Take ownership</h3><p>Support continuity, retain expertise and assume entrepreneurial responsibility alongside management.</p></li>
+          <li class="highlight"><span class="step" aria-hidden="true">05</span><h3>Develop</h3><p>Strengthen cash flow, margins and revenue. Leverage startup synergies and European partnerships to modernise and expand.</p></li>
         </ol>
-      </div>
-    </section>
-
-    <section id="outlook" class="section" aria-labelledby="outlook-title">
-      <div class="container split">
-        <div>
-          <p class="eyebrow">Our investor community</p>
-          <h2 id="outlook-title">Bringing European private markets closer to investors.</h2>
-          <p class="conviction">We are building a community of entrepreneurs and corporate professionals who want to participate in the development of European businesses. Our focus is on keeping capital invested in Europe.</p>
-          <div class="events-note">
-            <h3>Upcoming events</h3>
-            <p>We’ll be announcing our first private events here soon.</p>
-            <a class="community-email" href="mailto:moretynys@protonmail.com?subject=Investor%20community%20enquiry" aria-label="Email us about the investor community at moretynys@protonmail.com">moretynys@protonmail.com</a>
-          </div>
-        </div>
-        <ul class="network" role="list">
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M2 20v-1.5A5.5 5.5 0 0 1 7.5 13h3a5.5 5.5 0 0 1 5.5 5.5V20M16 5a3.2 3.2 0 0 1 0 6.2M18 13.5a5 5 0 0 1 4 5V20"/></svg>
-            <div><h3>Connect</h3><p>Private gatherings led by Bruno for professionals interested in entrepreneurship, business ownership and investing.</p></div>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2.5-10-2v14c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v14"/></svg>
-            <div><h3>Learn</h3><p>Investor education and financial tools led by Nicolas, covering valuation, deal structures, financial performance and risk through concrete business cases.</p></div>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-4 0h8M3 7l18-2M5.5 7 2 14h7l-3.5-7Zm13-1L15 13h7l-3.5-7ZM2 14a3.5 3 0 0 0 7 0m6-1a3.5 3 0 0 0 7 0"/></svg>
-            <div><h3>Invest</h3><p>Decide whether to participate in selected acquisitions on a deal-by-deal basis. Co-investment can allow smaller commitments, with us taking an active ownership role.</p></div>
-          </li>
-        </ul>
+        <div class="framework-example"><h3>Industrial know-how meets emerging technology.</h3><p>For a CNC business, for example, we would evaluate machine vision, automated quality control, machine utilisation and digital quoting alongside its financial and commercial potential. Technology must earn its place in the business case.</p></div>
+        <div class="report-panel" id="report"><div><p class="eyebrow">M&amp;N Research · December 2026</p><h3>The European succession opportunity.</h3><p>A one-page research brief on the succession challenge, European policy, financing instruments and the role of entrepreneurial ownership.</p></div><a class="download" href="output/pdf/european-succession-opportunity.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download report (PDF)</a></div>
       </div>
     </section>
 
@@ -284,25 +401,27 @@
           <article class="partner">
             <img class="partner-portrait" src="assets/bruno-morety.webp?v=stone-merino" alt="Bruno Morety" width="960" height="640" loading="lazy" decoding="async">
             <h3>Bruno Morety</h3>
-            <p class="role">Growth Strategy &amp; Community</p>
+            <p class="role">Growth Strategy &amp; Ecosystem Development</p>
+            <a class="profile-link" href="https://www.linkedin.com/in/brunomorety" target="_blank" rel="noopener" aria-label="Bruno Morety on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM2 9h4v13H2zM9 9h4v2c1-1.5 2.4-2.3 4.2-2.3 3.4 0 4.8 2 4.8 5.5V22h-4v-7c0-1.7-.7-2.7-2.2-2.7s-2.8 1.1-2.8 3V22H9z"/></svg>LinkedIn</a>
             <h4>Experience</h4>
             <dl>
               <dt>BMW Motorrad · 5 years</dt>
               <dd>International sales controlling · Asia-Pacific &amp; North America</dd>
               <dt>Founder · Strategic finance consultancy</dt>
-              <dd>Growth plans, cash forecasts and fundraising cases</dd>
+              <dd>Strategic finance for founders, deep-tech and hardware scale-ups</dd>
             </dl>
             <h4>Expertise</h4>
             <ul>
               <li>Commercial strategy and revenue growth</li>
-              <li>Financial planning and growth capital</li>
-              <li>Investor community development and private events</li>
+              <li>Financial strategy and European expansion</li>
+              <li>Startup ecosystem development and industrial synergies</li>
             </ul>
           </article>
           <article class="partner">
             <img class="partner-portrait" src="assets/nicolas-nys.webp" alt="Nicolas Nÿs" width="960" height="640" loading="lazy" decoding="async">
             <h3>Nicolas Nÿs</h3>
-            <p class="role">Financial Strategy &amp; Investor Education</p>
+            <p class="role">Financial Strategy &amp; Efficiency</p>
+            <a class="profile-link" href="https://www.linkedin.com/in/nicolasnys19" target="_blank" rel="noopener" aria-label="Nicolas Nÿs on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM2 9h4v13H2zM9 9h4v2c1-1.5 2.4-2.3 4.2-2.3 3.4 0 4.8 2 4.8 5.5V22h-4v-7c0-1.7-.7-2.7-2.2-2.7s-2.8 1.1-2.8 3V22H9z"/></svg>LinkedIn</a>
             <h4>Experience</h4>
             <dl>
               <dt>BMW Group · Since June 2017</dt>
@@ -314,14 +433,17 @@
             <ul>
               <li>Financial performance and margin improvement</li>
               <li>Cost efficiency and capital discipline</li>
-              <li>Investor education and financial decision-making tools</li>
+              <li>Cash flow management and financial rigour</li>
             </ul>
           </article>
         </div>
       </div>
     </section>
+    <section id="contact" class="section contact-section" aria-labelledby="contact-title">
+      <div class="container split"><div><p class="eyebrow">Contact</p><h2 id="contact-title">Building the next chapter.</h2><p class="section-lead">For business owners, succession advisers, and strategic or financial partners.</p></div><div class="contact-links"><a href="mailto:moretynys@protonmail.com">moretynys@protonmail.com</a><a href="https://www.linkedin.com/in/brunomorety" target="_blank" rel="noopener">Bruno Morety · LinkedIn</a><a href="https://www.linkedin.com/in/nicolasnys19" target="_blank" rel="noopener">Nicolas Nÿs · LinkedIn</a></div></div>
+    </section>
   </main>
-  <footer id="contact" class="footer">
+  <footer class="footer">
     <div class="container footer-inner">
       <span>© 2026 Morety &amp; Nys Partners</span>
       <a class="email" href="mailto:moretynys@protonmail.com">moretynys@protonmail.com</a>
