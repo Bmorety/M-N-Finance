@@ -68,8 +68,8 @@ def link(x, y, value, url, size=8):
 def flag(x,y,code):
     palettes = {"DE": ("#151515","#dd0000","#ffce00"),
                 "FR": ("#002395","#ffffff","#ed2939"),
-                "BE": ("#141414","#fae042","#ed2939"),
-                "ES": ("#aa151b","#f1bf00","#aa151b")}
+                "AT": ("#ed2939","#ffffff","#ed2939"),
+                "IT": ("#009246","#ffffff","#ce2b37")}
     w,h=17,11
     if code=="EU":
         rect(x,y,w,h,colors.HexColor("#003399"))
@@ -80,11 +80,10 @@ def flag(x,y,code):
             C.circle(x+w/2+3.6*math.cos(theta), H-y-h/2+3.6*math.sin(theta), .45, fill=1, stroke=0)
     else:
         for i,col in enumerate(palettes[code]):
-            if code in ("FR","BE"):
+            if code in ("FR","IT"):
                 rect(x+i*w/3,y,w/3,h,colors.HexColor(col))
             else:
-                # Spanish stripe ratio 1:2:1, German 1:1:1.
-                ratios=(.25,.5,.25) if code=="ES" else (1/3,1/3,1/3)
+                ratios=(1/3,1/3,1/3)
                 rect(x,y+h*sum(ratios[:i]),w,h*ratios[i],colors.HexColor(col))
 
 def wordmark(x, y, width):
@@ -166,13 +165,13 @@ para(rightx,263,"<b>Capital and competitiveness.</b> The 2025 Savings and Invest
 # Financing
 rule(M,327,CW)
 label(M,339,"03  /  Instruments under review")
-para(M,355,"Public instruments may support takeover funding and later investment. Selected examples in our primary markets:",CW,9.3,12,MUTED)
+para(M,355,"We prioritise favourable succession and industrial development frameworks. Selected instruments:",CW,9.3,12,MUTED)
 rows=[
     ("EU","European Union","InvestEU / EIF","SME guarantees via intermediaries","https://single-market-economy.ec.europa.eu/access-finance/investeu/investeu-fund-sme-window_en"),
     ("DE","Germany","KfW 077 / 067; LfA","077: up to €500k, max. 35% of eligible costs","https://www.kfw.de/inlandsfoerderung/Unternehmen/Gr%C3%BCndung-und-Nachfolge/F%C3%B6rderprodukte/ERP-F%C3%B6rderkredit-Gr%C3%BCndung-und-Nachfolge-(077)/"),
     ("FR","France","Bpifrance Transmission","Acquisition loans and bank guarantees","https://www.bpifrance.fr/nos-priorites/le-plan-transmission-pme-eti"),
-    ("ES","Spain","IGAPE Galicia","2026 succession loans; monitor renewal","https://igape.gal/es/ayudas/ultimas-ayudas/axuda/959"),
-    ("BE","Belgium","PMV; Wallonie Entreprendre","Acquisition co-financing and guarantees","https://www.pmv.eu/product/cofinanciering/"),
+    ("AT","Austria","aws Guarantee / ERP Credit","Takeover financing; public credit guarantees","https://www.aws.at/aws-garantie/"),
+    ("IT","Italy","Invitalia / Fondo Salvaguardia","Selective turnaround co-investment","https://www.invitalia.it/incentivi-e-strumenti/fondo-salvaguardia-imprese"),
 ]
 y=374
 for code,name,instrument,detail,url in rows:
@@ -183,7 +182,7 @@ for code,name,instrument,detail,url in rows:
     text(M+306,y+5,detail,8.3,BODY,MUTED)
     y+=23
 rule(M,y,CW)
-para(M,y+7,"Also under review: Austria (aws), Netherlands (BMKB), Italy (Invitalia); selectively the UK and Switzerland. Programmes depend on eligibility, timing and approval. No affiliation or funding commitment is implied.",CW,8.4,10.5,MUTED)
+para(M,y+7,"These instruments are assessed case by case; local business activity, eligibility, timing and credit or investment approval matter. No affiliation or funding commitment is implied.",CW,8.4,10.5,MUTED)
 
 # Value creation
 label(M,526,"04  /  Our long-term approach")
