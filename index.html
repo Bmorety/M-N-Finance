@@ -244,11 +244,34 @@
     .focus-grid.four p { font-size: .95rem; }
     .ownership-note { border-top: 1px solid var(--line); padding-top: 1.2rem; margin-top: 2rem; display:flex; flex-wrap:wrap; gap:.65rem 1.9rem; color:var(--color-muted); font-size:.95rem; }
     .ownership-note strong { color:var(--color-dark); }
+    .focus-subheading { font-size: 1.1rem; letter-spacing: -.025em; margin: 2rem 0 .85rem; }
+    .focus-profile { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
+    .focus-profile article { border-top: 2px solid var(--color-primary); padding: 1.3rem; background: var(--color-surface-2); }
+    .focus-profile svg { width: 1.9rem; height: 1.9rem; fill: none; stroke: var(--color-primary); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: .85rem; }
+    .focus-profile h4 { font-size: 1.24rem; letter-spacing: -.025em; line-height: 1.2; margin: 0 0 .65rem; }
+    .focus-profile p { font-size: 1rem; line-height: 1.5; color: var(--color-muted); }
+    .focus-sectors { margin-top: 0; gap: 1.25rem; }
+    .focus-sectors article { padding-top: .9rem; }
+    .focus-sectors h4 { margin: 0; font-size: 1rem; letter-spacing: -.015em; line-height: 1.3; }
+    .focus-sectors svg { width: 1.5rem; height: 1.5rem; margin-bottom: .6rem; }
+    .focus-sectors p { margin-top: .35rem; }
+    .mandate-criteria { display: grid; grid-template-columns: 1.05fr 1.1fr .65fr 1.35fr; gap: 1.2rem; border-top: 1px solid var(--line); margin: 0; padding: 1rem 0 0; }
+    .mandate-criteria dt { font-weight: 650; color: var(--color-primary); font-size: .8rem; letter-spacing: .045em; text-transform: uppercase; margin-bottom: .45rem; }
+    .mandate-criteria dd { color: var(--color-muted); margin: 0; font-size: .95rem; line-height: 1.45; }
+    @media (max-width: 55rem) { .focus-profile { grid-template-columns: 1fr; } .mandate-criteria { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 35rem) { .mandate-criteria { grid-template-columns: 1fr; gap: .9rem; } .mandate-criteria > div + div { border-top: 1px solid var(--line); padding-top: .9rem; } }
     .framework .highlight .step { background:var(--color-primary); border-color:var(--color-primary); color:#fff; }
     .framework .highlight h3 { color:var(--color-primary); }
-    .framework-example { margin-top: 2.1rem; border-top: 1px solid var(--line); padding-top: 1.2rem; display: grid; grid-template-columns: minmax(0,.78fr) minmax(0,1.22fr); gap: 1.5rem; }
-    .framework-example h3 { font-size:1.28rem; }
-    .framework-example p { font-size: .96rem; color: var(--color-muted); line-height: 1.5; }
+    .framework-example { margin-top: 2.5rem; border-top: 3px solid var(--color-primary); background: var(--color-bg); padding: clamp(1.3rem,3.8vw,2.4rem); }
+    .synergy-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: end; }
+    .framework-example h3 { font-size: clamp(1.55rem,2.6vw,2.2rem); }
+    .framework-example p:not(.eyebrow) { font-size: .96rem; color: var(--color-muted); line-height: 1.5; }
+    .synergy-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.5rem; margin-top: 1.7rem; }
+    .synergy-path { border-top: 1px solid var(--line); padding-top: 1rem; }
+    .synergy-direction { display: flex; align-items: center; gap: .45rem; color: var(--color-primary); font-size: .78rem; font-weight: 650; letter-spacing: .035em; text-transform: uppercase; margin-bottom: .8rem; }
+    .synergy-direction svg { width: 1.35rem; height: 1.35rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .synergy-path h4 { font-size: 1.16rem; line-height: 1.2; margin: 0 0 .45rem; letter-spacing: -.025em; }
+    @media (max-width: 55rem) { .synergy-intro, .synergy-grid { grid-template-columns: 1fr; gap: 1rem; } .synergy-grid { margin-top: 1.3rem; } }
     .report-panel { background:var(--color-primary); color:white; padding:clamp(1.6rem,4.5vw,3rem); display:grid; grid-template-columns:1fr auto; align-items:center; gap:1.6rem; margin-top:2.5rem; }
     .report-panel .eyebrow { color:#d5e3ff; margin-bottom:.55rem; }
     .report-panel h3 { font-size:clamp(1.6rem,3vw,2.35rem); }
@@ -474,7 +497,7 @@
       <div class="container">
         <div class="philosophy-intro">
           <div><p class="eyebrow">Our philosophy</p><h2 id="perspective-title">Preserving value. Building competitiveness.</h2></div>
-          <p class="section-lead">We believe Europe's future competitiveness depends on financially strong businesses, integrated European markets and collaboration between established industry and the next generation of entrepreneurs. Our long-term ownership approach brings these three elements together.</p>
+          <p class="section-lead">We believe long-term ownership can build a more competitive Europe through financial strength, Single Market opportunities and industrial–startup synergies.</p>
         </div>
         <div class="value-grid">
           <article class="value-column">
@@ -530,15 +553,27 @@
     <section id="focus" class="section" aria-labelledby="focus-title">
       <div class="container">
         <p class="eyebrow">Our investment focus</p>
-        <h2 id="focus-title">Established capabilities. New potential.</h2>
-        <p class="section-lead">Our priority is European SMEs with proven capabilities, succession needs or a clear route to improved performance.</p>
-        <div class="focus-grid four">
-          <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l6 3V6l6 4V3h4v18zM7 17h2m3 0h2m3 0h2"/></svg><h3>Precision manufacturing</h3><p>CNC machining, metalworking and specialist components.</p></article>
-          <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 17V7h12v10M9 7V3h6v4M9 12h6m-3-3v6"/></svg><h3>Industrial technology</h3><p>Machinery, tooling and industrial automation.</p></article>
-          <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 8 9-5 9 5v8l-9 5-9-5V8Zm0 0 9 5 9-5m-9 5v8"/></svg><h3>Specialist B2B</h3><p>Technical products, industrial services and distribution.</p></article>
-          <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8v3h18V8L12 3ZM5 11v9m5-9v9m4-9v9m5-9v9M3 21h18"/></svg><h3>Heritage businesses</h3><p>Established brands and specialised craftsmanship.</p></article>
+        <h2 id="focus-title">Businesses with a strong foundation and room to grow.</h2>
+        <h3 class="focus-subheading">What we look for</h3>
+        <div class="focus-profile">
+          <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 17v-6h4v6m2 0V7h4v10m2 0V3h4v14"/></svg><h4>Proven business fundamentals</h4><p>Established customers, products and market demand.</p></article>
+          <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 4 4 5 1-2 5 1 5-5 1-3 3-3-3-5-1 1-5-2-5 5-1zM9 12l2 2 4-4"/></svg><h4>Distinctive capabilities</h4><p>Technical expertise, manufacturing capacity or valuable heritage.</p></article>
+          <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V9m18 10V9M3 11c4-5 14-5 18 0M3 14h18M8 8v6m8-6v6M1.5 19h4m13 0h4"/></svg><h4>Development potential</h4><p>A clear path to growth or efficiency, with potential deep-tech or hardware startup customers or partners already in mind.</p></article>
         </div>
-        <div class="ownership-note"><span><strong>Ownership:</strong> Control preferred; selective minority investments.</span><span><strong>Horizon:</strong> Long term.</span><span><strong>Geography:</strong> Germany, France, Austria and Italy; selective opportunities elsewhere in Europe.</span></div>
+        <h3 class="focus-subheading">Where we look</h3>
+        <div class="focus-grid four focus-sectors">
+          <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l6 3V6l6 4V3h4v18zM7 17h2m3 0h2m3 0h2"/></svg><h4>Precision manufacturing</h4><p>CNC machining, metalworking and specialist components.</p></article>
+          <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 17V7h12v10M9 7V3h6v4M9 12h6m-3-3v6"/></svg><h4>Industrial technology</h4><p>Machinery, tooling and industrial automation.</p></article>
+          <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 8 9-5 9 5v8l-9 5-9-5V8Zm0 0 9 5 9-5m-9 5v8"/></svg><h4>Specialist B2B</h4><p>Technical products, industrial services and distribution.</p></article>
+          <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8v3h18V8L12 3ZM5 11v9m5-9v9m4-9v9m5-9v9M3 21h18"/></svg><h4>Heritage businesses</h4><p>Established brands and specialised craftsmanship.</p></article>
+        </div>
+        <h3 class="focus-subheading">Investment criteria</h3>
+        <dl class="mandate-criteria">
+          <div><dt>Situations</dt><dd>Succession, strategic divestment, transformation.</dd></div>
+          <div><dt>Ownership</dt><dd>Control preferred; selective minority investments.</dd></div>
+          <div><dt>Horizon</dt><dd>Long-term ownership.</dd></div>
+          <div><dt>Geography</dt><dd>Germany, France, Austria and Italy; selective opportunities elsewhere in Europe.</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -553,7 +588,14 @@
           <li><span class="step" aria-hidden="true">04</span><h3>Take ownership</h3><p>Support continuity, retain expertise and assume entrepreneurial responsibility alongside management.</p></li>
           <li class="highlight"><span class="step" aria-hidden="true">05</span><h3>Develop</h3><p>Strengthen cash flow, margins and revenue. Grow within Europe and build commercial, technology and investment partnerships with startups.</p></li>
         </ol>
-        <div class="framework-example"><h3>Industrial know-how meets entrepreneurial innovation.</h3><p>A CNC business could become a manufacturing partner to European hardware startups, while assessing machine vision or automation from technology partners. Selective co-investment could strengthen those relationships where the business case supports it.</p></div>
+        <div class="framework-example">
+          <div class="synergy-intro"><div><p class="eyebrow">Illustrative case · Precision manufacturing</p><h3>Industrial know-how meets entrepreneurial innovation.</h3></div><p>Consider an established CNC manufacturer and Europe's deep-tech and hardware startups. We see three complementary ways to create value.</p></div>
+          <div class="synergy-grid">
+            <article class="synergy-path"><div class="synergy-direction">Industry <svg viewBox="0 0 24 24" aria-label="to"><path d="M4 12h16m-6-6 6 6-6 6"/></svg> Startups</div><h4>New revenue</h4><p>Produce prototypes and precision components for hardware startups, opening new customer relationships.</p></article>
+            <article class="synergy-path"><div class="synergy-direction">Startups <svg viewBox="0 0 24 24" aria-label="to"><path d="M4 12h16m-6-6 6 6-6 6"/></svg> Industry</div><h4>Higher efficiency</h4><p>Integrate machine vision or automation from technology partners to improve quality, productivity and costs.</p></article>
+            <article class="synergy-path"><div class="synergy-direction">Industry <svg viewBox="0 0 24 24" aria-label="and"><path d="M12 5v14M5 12h14"/></svg> Startups</div><h4>Shared growth</h4><p>Co-develop products or selectively co-invest in complementary technologies where the business case supports it.</p></article>
+          </div>
+        </div>
         <div class="report-panel" id="report"><div><p class="eyebrow">M&amp;N Research · December 2026</p><h3>The European succession opportunity.</h3><p>A one-page research brief on the succession challenge, European policy, financing instruments and the role of entrepreneurial ownership.</p></div><a class="download" href="output/pdf/european-succession-opportunity.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download report (PDF)</a></div>
       </div>
     </section>
