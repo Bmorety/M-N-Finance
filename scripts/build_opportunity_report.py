@@ -144,28 +144,37 @@ para(M,93,"A generational shift in ownership, evolving industrial policy and a g
 
 # Succession figures
 label(M,135,"01  /  The challenge")
-metrics=[("99.8%","of EU businesses are SMEs [1]"),
-         ("109,000","German SMEs seek succession each year to 2029 [2]"),
-         ("114,000","German SMEs plan closure each year to 2029 [2]")]
+link(M+148,135,"99.8% of EU businesses are SMEs [1]","https://publications.jrc.ec.europa.eu/repository/handle/JRC147223",9)
+metrics=[
+    ("DE","Germany","545,000","SMEs seeking succession by end-2029 (2025-29)","KfW Research, Jan 2026","https://www.kfw.de/%C3%9Cber-die-KfW/Newsroom/Aktuelles/Pressemitteilungen-Details_876352.html"),
+    ("FR","France","370,000","Potential transfers by 2030 (1-4,999 employees)","Bpifrance Le Lab, 2025","https://bpifrance-creation.fr/moment-de-vie/quel-est-marche-reprise-dentreprise"),
+    ("AT","Austria","56,600","Employer firms due for transfer, 2026-2035","Austrian Economy Ministry, 2026","https://www.bmwet.gv.at/Services/Publikationen/kmu/Unternehmensuebergaben-und-Nachfolgen.html"),
+    ("IT","Italy",">1 in 5","Family firms with a family shareholder aged 65+ (2014-24 study)","Banca d'Italia, Oct 2026","https://www.bancaditalia.it/pubblicazioni/qef/2026-1068/index.html?com.dotmarketing.htmlpage.language=1"),
+]
 gap=10
 mw=(CW-2*gap)/3
-for i,(v,desc) in enumerate(metrics):
-    x=M+i*(mw+gap)
-    rect(x,151,mw,78,PALE)
-    text(x+10,159,v,22,BOLD,BLUE)
-    para(x+10,188,desc,mw-20,9,11.3,NAVY)
+metric_w=(CW-3*gap)/4
+for i,(code,country,v,desc,source,url) in enumerate(metrics):
+    x=M+i*(metric_w+gap)
+    rect(x,151,metric_w,82,PALE)
+    flag(x+7,157,code)
+    text(x+29,157,country,9,BOLD)
+    text(x+7,173,v,19.5,BOLD,BLUE)
+    para(x+7,195,desc,metric_w-14,8.2,9.3,NAVY)
+    link(x+7,224,source,url,7.2)
+text(M,237,"Different populations and time horizons; these are succession indicators, not available acquisition counts.",7.5,BODY,MUTED)
 
 # Policy
-label(M,246,"02  /  Why now")
+label(M,251,"02  /  Why now")
 left=(CW-18)/2
 rightx=M+left+18
-para(M,263,"<b>Economic sovereignty.</b> The June 2026 EU business transfer recommendation calls for stronger financing and tax frameworks to retain productive assets and jobs. [3]",left,9.3,12)
-para(rightx,263,"<b>Capital and competitiveness.</b> The 2025 Savings and Investments Union strategy mobilises productive investment; the 2026 Industrial Accelerator Act proposal seeks targeted European manufacturing preferences. [4]",left,9.3,12)
+para(M,266,"<b>Economic sovereignty.</b> The June 2026 EU business transfer recommendation calls for stronger financing and tax frameworks to retain productive assets and jobs. [3]",left,9.3,12)
+para(rightx,266,"<b>Capital and competitiveness.</b> The 2025 Savings and Investments Union strategy mobilises productive investment; the 2026 Industrial Accelerator Act proposal seeks targeted European manufacturing preferences. [4]",left,9.3,12)
 
 # Financing
 rule(M,327,CW)
 label(M,339,"03  /  Instruments under review")
-para(M,355,"We prioritise favourable succession and industrial development frameworks. Selected instruments:",CW,9.3,12,MUTED)
+para(M,355,"Mobilising European capital and leveraging eligible national and EU instruments. Selected programmes:",CW,9.3,12,MUTED)
 rows=[
     ("EU","European Union","InvestEU / EIF","SME guarantees via intermediaries","https://single-market-economy.ec.europa.eu/access-finance/investeu/investeu-fund-sme-window_en"),
     ("DE","Germany","KfW 077 / 067; LfA","077: up to €500k, max. 35% of eligible costs","https://www.kfw.de/inlandsfoerderung/Unternehmen/Gr%C3%BCndung-und-Nachfolge/F%C3%B6rderprodukte/ERP-F%C3%B6rderkredit-Gr%C3%BCndung-und-Nachfolge-(077)/"),
@@ -187,24 +196,26 @@ para(M,y+7,"These instruments are assessed case by case; local business activity
 # Value creation
 label(M,526,"04  /  Our long-term approach")
 text(M,542,"Preserve. Strengthen. Internationalise.",17,BOLD)
-para(M,566,"We prioritise controlling ownership of established SMEs, while remaining open to selective minority investments. We study incentives and startup synergies before acquisition, then pursue three value-creation levers:",CW,9.5,12)
+para(M,566,"We prioritise long-term controlling ownership, while remaining open to selective minority investments. We assess financing incentives, Single Market opportunities and startup synergies before acquisition:",CW,9.5,12)
 
-cols=[("Financial performance","Revenue, profitability, cash flow and operational rigour."),
-      ("European expansion","Cross-border customers, commercial partnerships and distribution."),
-      ("Applied innovation","Deep-tech and hardware collaboration; automation where returns justify it.")]
+cols=[("Financial performance","Cash flow, working capital, profitable growth, efficiency and capital discipline."),
+      ("European market advantage","450m-person Single Market [6], European suppliers and cross-border partnerships."),
+      ("Industrial–startup synergies","Deep-tech and hardware startups as customers, partners and co-investment opportunities.")]
 for i,(heading,desc) in enumerate(cols):
     x=M+i*(mw+gap)
     rect(x,609,mw,78,PALE)
     para(x+10,617,heading,mw-20,10.2,12,BLUE,BOLD)
-    para(x+10,638,desc,mw-20,9,11.3)
+    para(x+10,642,desc,mw-20,8.8,10.5)
 
-para(M,696,"<b>32%</b> of European VC funding went to deep tech in 2025 [5], while the Single Market reaches <b>450 million people</b> [6]. Connecting established industrial businesses with emerging technology can help renew Europe's productive strength.",CW,9.2,12)
+para(M,694,'<b>52%</b> of EU companies faced late-payment difficulties (2024). <link href="https://single-market-economy.ec.europa.eu/document/download/db1722d8-9cad-40fd-9ad4-f56a907317fa_en?filename=AnnualReport2025_FinalC.pdf" color="#0049d1">EU Payment Observatory 2025</link>.',CW,8.4,10.5)
+para(M,706,'SMEs: <b>97.1%</b> of intra-EU goods exporters, <b>39.4%</b> of export value (2024). <link href="https://ec.europa.eu/eurostat/statistics-explained/index.php?title=International_trade_in_goods_by_enterprise_characteristics" color="#0049d1">Eurostat</link>.',CW,8.4,10.5)
+para(M,718,'AI adoption: <b>17% small vs 55% large</b> EU enterprises (2025). <link href="https://ec.europa.eu/eurostat/documents/7870049/23260410/KS-01-26-009-EN-N.pdf/37d063cb-28cf-3b4e-91f3-c3784c970842#page=21" color="#0049d1">Eurostat</link>. Deep tech: <b>32%</b> of European VC funding (2025) [5].',CW,8.4,10.5)
 
 # Sources & contact
 rule(M,731,CW)
 label(M,741,"Sources  /  Selected primary and sector research")
 link(M,754,"[1] EC SME Performance Review 2025/26","https://publications.jrc.ec.europa.eu/repository/handle/JRC147223",7.7)
-link(M,765,"[2] KfW Research, January 2026","https://www.kfw.de/%C3%9Cber-die-KfW/Newsroom/Aktuelles/News-Details_876800.html",7.7)
+link(M,765,"[2] KfW Research, January 2026","https://www.kfw.de/%C3%9Cber-die-KfW/Newsroom/Aktuelles/Pressemitteilungen-Details_876352.html",7.7)
 link(M,776,"[3] EC Business Transfer Recommendation (June 2026)","https://single-market-economy.ec.europa.eu/publications/commission-recommendation-facilitate-transfer-small-and-medium-sized-enterprises_en",7.7)
 link(rightx,754,"[4] EC Savings and Investments Union (2025)","https://finance.ec.europa.eu/publications/savings-and-investments-union-strategy-enhance-financial-opportunities-eu-citizens-and-businesses_en",7.7)
 link(rightx,765,"[4] EC Industrial Accelerator Act (proposal, 2026)","https://employment-social-affairs.ec.europa.eu/news/commission-proposes-industrial-accelerator-act-strengthen-industry-and-create-jobs-europe-2026-03-04_en",7.7)
