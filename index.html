@@ -29,9 +29,11 @@
     :root {
       --color-primary: #0049d1;
       --color-dark: #0d1b2a;
+      --color-slate: #253b52;
       --color-muted: #4c5c6f;
       --color-bg: #fff;
       --color-surface-2: #f2f6ff;
+      --color-surface-strong: #e5edfc;
       --line: #c9d4e5;
       --font-main: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
       --container-max: 79rem;
@@ -115,7 +117,14 @@
     .section { padding-block: clamp(3.5rem, 6.75vw, 6rem); }
     .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 8vw, 7rem); }
     .section h2 { font-size: clamp(2.15rem, 3.7vw, 3.25rem); }
-    #perspective { background: var(--color-surface-2); border-block: 1px solid var(--line); }
+    #perspective { background: var(--color-slate); color: #fff; border-block: 1px solid #35495e; }
+    #perspective .philosophy-intro .eyebrow { color: #b2cbff; }
+    #perspective .section-lead, #perspective .pillar-description, #perspective .pillar-strategy ul { color: #dee6f0; }
+    #perspective .value-column { border-top-color: #85a8ef; }
+    #perspective .pillar-heading svg { stroke: #b2cbff; }
+    #perspective .pillar-number, #perspective .pillar-strategy li::marker { color: #b2cbff; }
+    #perspective .pillar-evidence { background: var(--color-surface-2); color: var(--color-dark); }
+    #perspective .ownership-principle { color: #fff; border-left-color: #b2cbff; }
     .network li { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: 1rem; }
     .value-column svg, .focus-grid svg, .network svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: var(--color-primary); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
     .network svg { stroke: #b2cbff; }
@@ -130,7 +139,7 @@
     .focus-grid article { border-top: 1px solid var(--line); padding-top: 1.15rem; }
     .focus-grid svg { width: 2rem; height: 2rem; margin-bottom: .85rem; }
     .focus-grid p { margin-top: .8rem; color: var(--color-muted); font-size: 1rem; }
-    #approach { background: var(--color-surface-2); border-block: 1px solid var(--line); }
+    #approach { background: var(--color-surface-strong); border-block: 1px solid var(--line); }
     .framework { list-style: none; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); padding: 0; margin: 2.2rem 0 0; border-top: 2px solid var(--color-primary); border-bottom: 1px solid var(--line); background: white; }
     .framework li { position: relative; padding: 1.1rem clamp(.8rem,1.3vw,1.35rem) 1.25rem; min-width: 0; }
     .framework li + li { border-left: 1px solid var(--line); }
@@ -169,8 +178,10 @@
     .partner ul { padding-left: 1.15rem; line-height: 1.45; }
     .partner li + li { margin-top: .38rem; }
     .partner li::marker { color: var(--color-primary); }
-    .footer { background: var(--color-surface-2); border-top: 1px solid var(--line); }
-    .footer-inner { gap: 1rem 2rem; flex-wrap: wrap; padding-block: 1.75rem; color: var(--color-muted); font-size: .88rem; }
+    .footer { background: var(--color-dark); border-top: 1px solid #35495e; }
+    .footer-inner { gap: 1rem 2rem; flex-wrap: wrap; padding-block: 1.75rem; color: #b6c4d6; font-size: .88rem; }
+    .footer .email { color: #b2cbff; }
+    .footer .email:hover { color: #fff; }
     .section-lead { max-width: 46rem; margin-top: 1rem; color: var(--color-muted); }
     .metrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(1.1rem,3vw,2.5rem); margin-top: 2.4rem; }
     .metric { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; border-top: 2px solid var(--color-primary); padding-top: 1rem; }
@@ -351,10 +362,14 @@
     .download svg { width:1.15rem; height:1.15rem; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
     .profile-link { display:inline-flex; align-items:center; gap:.4rem; color:var(--color-primary); font-size:.88rem; text-underline-offset:.2em; margin-top:.7rem; }
     .linkedin-logo { display:block; height:1.05rem; width:auto; flex:none; }
-    .contact-section { border-top:1px solid var(--line); background:var(--color-surface-2); }
+    .contact-section { border-top:1px solid #35495e; background:var(--color-dark); color:#fff; }
+    .contact-section .eyebrow { color: #b2cbff; }
+    .contact-section .contact-topics { color: #dee6f0; }
+    .contact-section .contact-topics li::marker { color: #b2cbff; }
     .contact-links { display:flex; flex-direction:column; gap:.75rem; align-self:center; font-size:1rem; }
-    .contact-links a { display:inline-flex; align-items:center; gap:.65rem; width:fit-content; max-width:100%; color:var(--color-primary); text-underline-offset:.22em; }
-    .contact-links .linkedin-logo { height:1.2rem; }
+    .contact-links a { display:inline-flex; align-items:center; gap:.65rem; width:fit-content; max-width:100%; color:#b2cbff; text-underline-offset:.22em; }
+    .contact-links a:hover { color:#fff; }
+    .contact-links .linkedin-logo { height:1.2rem; background:#fff; padding:.1rem; }
     .footer-email { display:inline-flex; align-items:center; gap:.45rem; }
     .contact-links .profile-link { margin-top:0; }
     @media (max-width: 64rem) {
