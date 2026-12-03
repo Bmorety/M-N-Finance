@@ -188,6 +188,35 @@
     .opportunity-grid svg { width: 2rem; height: 2rem; stroke: #b2cbff; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; margin-bottom: .75rem; }
     .opportunity-grid h3 { font-size: 1.2rem; letter-spacing: -.025em; }
     .opportunity-grid p { color: #dee6f0; font-size: 1rem; line-height: 1.45; margin-top: .6rem; }
+    #outlook .opportunity-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .venture-evidence { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: clamp(1.5rem,4vw,3rem); margin-top: 2rem; padding: clamp(1.3rem,3vw,2rem); background: #17283b; border: 1px solid #405064; }
+    .venture-total { display: block; color: #b2cbff; font-size: clamp(2.6rem,5vw,4.2rem); line-height: 1; letter-spacing: -.06em; font-weight: 650; }
+    .venture-evidence p { color: #dee6f0; font-size: .96rem; line-height: 1.45; margin-top: .55rem; }
+    #outlook .source { color: #b2cbff; }
+    .venture-chart { display: grid; gap: .75rem; align-content: start; }
+    .venture-chart h3 { font-size: 1rem; letter-spacing: -.01em; }
+    .venture-row { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .3rem .6rem; font-size: .85rem; }
+    .venture-row strong { color: #b2cbff; white-space: nowrap; }
+    .venture-row i { grid-column: 1/-1; height: 5px; background: #405064; }
+    .venture-row i::after { content: ''; display: block; width: var(--bar); height: 100%; background: #b2cbff; }
+    .venture-row .venture-note { grid-column: 1/-1; margin: .25rem 0 0; font-size: .8rem; line-height: 1.4; color: #b2cbff; }
+    .venture-note .source { font-size: inherit; margin: 0; }
+    .thesis-diagram { margin: 2.4rem 0 0; border-top: 1px solid #506175; padding-top: 1.4rem; }
+    .thesis-diagram h3 { font-size: clamp(1.45rem,2.4vw,2rem); margin-bottom: .65rem; }
+    .thesis-diagram > p:not(.eyebrow) { color: #dee6f0; max-width: 48rem; font-size: 1rem; }
+    .thesis-exchange { margin-top: 1.4rem; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr); gap: .8rem; align-items: stretch; }
+    .thesis-node { padding: 1.2rem; background: #17283b; border-top: 2px solid #b2cbff; }
+    .thesis-node h4 { margin: 0 0 .65rem; font-size: 1.08rem; }
+    .thesis-node p, .thesis-flow p { font-size: .94rem; line-height: 1.5; color: #dee6f0; }
+    .thesis-flow { display: grid; align-content: center; gap: 1rem; padding: .8rem .25rem; text-align: center; }
+    .thesis-flow strong { color: #b2cbff; font-size: .85rem; }
+    .thesis-flow svg { display: block; margin: .35rem auto; width: 100%; height: 1.1rem; fill: none; stroke: #b2cbff; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .thesis-outcome { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-top: .8rem; }
+    .thesis-outcome div { padding: .85rem 1rem; border: 1px solid #506175; font-size: .9rem; color: #dee6f0; }
+    .thesis-outcome b { display: block; color: #fff; margin-bottom: .3rem; }
+    .thesis-diagram figcaption { margin-top: .7rem; font-size: .78rem; color: #b2cbff; }
+    @media (max-width: 55rem) { .venture-evidence, .thesis-exchange { grid-template-columns: 1fr; } .thesis-flow { border-inline: 1px solid #506175; padding: .85rem; } .thesis-flow svg { width: 2.2rem; height: 1.4rem; margin: .75rem auto; transform: rotate(90deg); } }
+    @media (max-width: 44rem) { #outlook .opportunity-grid, .thesis-outcome { grid-template-columns: 1fr; } }
     .policy-list { border-top: 1px solid #506175; padding-top: 1.3rem; margin-top: 2.5rem; display:grid; grid-template-columns: .65fr 1.35fr; gap: 1.5rem; }
     .policy-list h3 { font-size: 1.3rem; }
     .policy-list ul { display: grid; gap: .8rem; list-style:none; padding: 0; }
@@ -249,8 +278,12 @@
     .focus-profile article { border-top: 2px solid var(--color-primary); padding: 1.3rem; background: var(--color-surface-2); }
     .focus-profile svg { width: 1.9rem; height: 1.9rem; fill: none; stroke: var(--color-primary); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: .85rem; }
     .focus-profile h4 { font-size: 1.24rem; letter-spacing: -.025em; line-height: 1.2; margin: 0 0 .65rem; }
-    .focus-profile p { font-size: 1rem; line-height: 1.5; color: var(--color-muted); }
+    .focus-profile ul { margin: 0; padding-left: 1.1em; font-size: 1rem; line-height: 1.5; color: var(--color-muted); }
+    .focus-profile li + li { margin-top: .45rem; }
+    .focus-profile li::marker { color: var(--color-primary); }
     .focus-sectors { margin-top: 0; gap: 1.25rem; }
+    .focus-grid.six { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.4rem 1.75rem; }
+    @media (max-width: 55rem) { .focus-grid.six { grid-template-columns: repeat(2,minmax(0,1fr)); } }
     .focus-sectors article { padding-top: .9rem; }
     .focus-sectors h4 { margin: 0; font-size: 1rem; letter-spacing: -.015em; line-height: 1.3; }
     .focus-sectors svg { width: 1.5rem; height: 1.5rem; margin-bottom: .6rem; }
@@ -266,7 +299,18 @@
     .synergy-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: end; }
     .framework-example h3 { font-size: clamp(1.55rem,2.6vw,2.2rem); }
     .framework-example p:not(.eyebrow) { font-size: .96rem; color: var(--color-muted); line-height: 1.5; }
-    .synergy-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.5rem; margin-top: 1.7rem; }
+    .synergy-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1.5rem; margin-top: 1.7rem; }
+    .validation-panel { margin-top: 2rem; padding: clamp(1.2rem,3vw,2rem); background: white; border-top: 2px solid var(--color-primary); }
+    .validation-panel h3 { font-size: clamp(1.3rem,2vw,1.65rem); margin-bottom: .8rem; }
+    .validation-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .validation-inputs > div { background: var(--color-surface-2); padding: 1rem; }
+    .validation-inputs strong { display: block; color: var(--color-primary); font-size: 1rem; margin-bottom: .25rem; }
+    .validation-inputs p, .validation-result p { font-size: .95rem; line-height: 1.5; color: var(--color-muted); }
+    .validation-arrow { display: block; width: 2rem; height: 1.8rem; margin: .4rem auto; stroke: var(--color-primary); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .validation-result { border: 1px solid var(--line); padding: 1rem; text-align: center; }
+    .validation-result strong { display: block; margin-bottom: .25rem; color: var(--color-primary); }
+    .validation-panel .validation-gate { margin-top: .9rem; color: var(--color-muted); font-size: .9rem; }
+    @media (max-width: 44rem) { .validation-inputs { grid-template-columns: 1fr; } }
     .synergy-path { border-top: 1px solid var(--line); padding-top: 1rem; }
     .synergy-direction { display: flex; align-items: center; gap: .45rem; color: var(--color-primary); font-size: .78rem; font-weight: 650; letter-spacing: .035em; text-transform: uppercase; margin-bottom: .8rem; }
     .synergy-direction svg { width: 1.35rem; height: 1.35rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -395,9 +439,9 @@
               <g fill="#ffcc00"><use href="#star" x="135" y="30"/><use href="#star" x="165" y="38.04"/><use href="#star" x="186.96" y="60"/><use href="#star" x="195" y="90"/><use href="#star" x="186.96" y="120"/><use href="#star" x="165" y="141.96"/><use href="#star" x="135" y="150"/><use href="#star" x="105" y="141.96"/><use href="#star" x="83.04" y="120"/><use href="#star" x="75" y="90"/><use href="#star" x="83.04" y="60"/><use href="#star" x="105" y="38.04"/></g>
             </svg>European business acquisitions</p>
           <h1 class="hero-title" id="hero-title">Entrepreneurial ownership for <span>European SMEs.</span></h1>
-          <p class="hero-copy">We seek to acquire, strengthen and internationalise established European businesses.</p>
+          <p class="hero-copy">We seek to acquire established European SMEs with industrial capabilities relevant to the technologies attracting Europe's venture capital.</p>
           <p class="hero-conviction">For a more competitive Europe.</p>
-          <div class="hero-actions"><a class="hero-report" href="output/pdf/european-succession-opportunity.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download research brief</a><a class="email hero-email" href="mailto:moretynys@protonmail.com"><svg class="email-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 6 9 7 9-7"/></svg>Contact by email</a></div>
+          <div class="hero-actions"><a class="hero-report" href="output/pdf/european-industrial-renewal-investment-thesis.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download investment thesis</a><a class="email hero-email" href="mailto:moretynys@protonmail.com"><svg class="email-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 6 9 7 9-7"/></svg>Contact by email</a></div>
         </div>
         <div class="hero-visual">
           <img class="hero-image" src="assets/workshop-drawing.webp" alt="Illustration of two people reviewing a technical drawing at a workshop bench" width="760" height="502" fetchpriority="high">
@@ -406,7 +450,7 @@
               <span class="hero-signature-portrait"><img src="assets/bruno-morety.webp?v=stone-merino" alt="" width="960" height="640" decoding="async"></span>
               <span class="hero-signature-portrait"><img src="assets/nicolas-nys.webp" alt="" width="960" height="640" decoding="async"></span>
             </div>
-            <blockquote><p>“We believe Europe's next industrial chapter should be written by entrepreneurs who think and act as owners.”</p></blockquote>
+            <blockquote><p>“We believe Europe is stronger when established industry and emerging technology grow together — accelerating innovation, improving quality and building more competitive businesses.”</p></blockquote>
             <figcaption><strong>Bruno Morety &amp; Nicolas Nÿs</strong> · Founding Partners</figcaption>
           </figure>
         </div>
@@ -437,14 +481,37 @@
     <section id="outlook" class="section" aria-labelledby="outlook-title">
       <div class="container">
         <p class="eyebrow">The opportunity</p>
-        <h2 id="outlook-title">Europe is changing. So are the opportunities.</h2>
-        <p class="section-lead">A generational transition coincides with a renewed emphasis on European productive capacity, investment and innovation.</p>
+        <h2 id="outlook-title">Two generations. One industrial opportunity.</h2>
+        <p class="section-lead">A wave of business succession coincides with Europe's renewed focus on economic sovereignty and a growing deep-tech ecosystem.</p>
         <div class="opportunity-grid">
           <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h15m-4-4 4 4-4 4M21 17H6m4-4-4 4 4 4"/></svg><h3>Business succession</h3><p>Established know-how and customer relationships need new ownership.</p></article>
           <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8.5 3.5v5c0 4.6-4 7.8-8.5 10-4.5-2.2-8.5-5.4-8.5-10v-5z"/><path d="m8.5 11.8 2.5 2.5 4.7-5"/></svg><h3>Economic sovereignty</h3><p>Preserve European productive assets and resilient industrial supply chains.</p></article>
-          <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 16V9h3v7m3 0V6h3v10m3 0V3h3v13"/></svg><h3>Capital mobilisation</h3><p>Mobilise European private capital and leverage public financing instruments for productive investment in Europe.</p></article>
-          <article><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/><rect x="10" y="10" width="4" height="4"/></svg><h3>Industrial–startup synergies</h3><p>Connect established businesses with European deep-tech and hardware startups as customers, partners and investment opportunities.</p></article>
+          <article><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/><rect x="10" y="10" width="4" height="4"/></svg><h3>Deep-tech investment</h3><p>Venture capital is financing breakthrough technologies with real industrial needs.</p></article>
         </div>
+        <div class="venture-evidence">
+          <div><p class="eyebrow">European deep-tech VC · Jan–Sep 2026</p><strong class="venture-total">$37.6bn</strong><p>Already above the <b>$20.5bn</b> raised in all of 2025.</p><p><b>$16.1bn</b> raised during Q3 alone (July–September 2026).</p><a class="source" href="https://dealroom.co/deep-dives/deep-tech-europe" target="_blank" rel="noopener">Dealroom · European startups · 12 Oct 2026</a></div>
+          <div class="venture-chart" aria-label="Selected European novel deep-tech segments, venture funding in 2025">
+            <h3>Selected technology segments · 2025</h3>
+            <div class="venture-row"><span>Future of compute</span><strong>$2.5bn · +115%</strong><i style="--bar:100%" aria-hidden="true"></i></div>
+            <div class="venture-row"><span>Defence</span><strong>$1.8bn · +125%</strong><i style="--bar:72%" aria-hidden="true"></i></div>
+            <div class="venture-row"><span>Space technology</span><strong>$1.3bn · +22%</strong><i style="--bar:52%" aria-hidden="true"></i></div>
+            <div class="venture-row"><span>Novel energy</span><strong>$700m · −41%</strong><i style="--bar:28%" aria-hidden="true"></i><p class="venture-note">2026: EU cleantech venture and growth investment reached €7.8bn Jan–Sep (+24% YoY; broader category). <a class="source" href="https://cleantechforeurope.com/publications/cleantech-q3-briefing-2026" target="_blank" rel="noopener">Q3 2026 briefing</a></p></div>
+            <div class="venture-row"><span>Novel robotics</span><strong>$468m · +64%</strong><i style="--bar:18.72%" aria-hidden="true"></i></div>
+            <p>2025 funding into European startups and year-on-year change (March 2026 report snapshot); selected segments for market context. Europe includes the UK and Switzerland; the newer dashboard uses different groupings. <a class="source" href="https://dealroom.co/reports/the-european-deep-tech-report-2026/" target="_blank" rel="noopener">Dealroom · 2026 report</a></p>
+          </div>
+        </div>
+        <figure class="thesis-diagram" aria-labelledby="thesis-diagram-title">
+          <p class="eyebrow">The M&amp;N investment thesis</p>
+          <h3 id="thesis-diagram-title">Capital meets industrial capability.</h3>
+          <p>Deep-tech innovation needs more than capital: it needs expertise, production capacity and real operating environments. Through collaboration in clean energy and industrial modernisation, startups can reach market faster while established businesses create new commercial value.</p>
+          <div class="thesis-exchange">
+            <div class="thesis-node"><h4>Established European SMEs</h4><p>Production facilities<br>Technical know-how<br>Existing customer relationships</p></div>
+            <div class="thesis-flow"><div><strong>Industrial expertise &amp; facilities</strong><svg viewBox="0 0 180 18" aria-hidden="true"><path d="M3 9h172m-7-6 7 6-7 6"/></svg><p>Production, pilots, joint development</p></div><div><strong>Commercial demand &amp; technology</strong><svg viewBox="0 0 180 18" aria-hidden="true"><path d="M177 9H5m7-6-7 6 7 6"/></svg><p>Orders, new solutions, partnerships</p></div></div>
+            <div class="thesis-node"><h4>European deep-tech startups</h4><p>Venture-backed innovation<br>New technologies<br>Commercialisation needs</p></div>
+          </div>
+          <div class="thesis-outcome"><div><b>For established industry</b>New revenue streams, stronger capabilities and productivity.</div><div><b>For startups</b>Potentially faster validation, industrialisation and market access.</div></div>
+          <figcaption>Conceptual framework · Morety &amp; Nys Partners. <a class="source" href="https://research-and-innovation.ec.europa.eu/research-area/industrial-research-and-innovation/technology-infrastructures_en" target="_blank" rel="noopener">European Commission · Technology infrastructures</a></figcaption>
+        </figure>
         <div class="policy-list">
           <h3>A changing policy landscape</h3>
           <ul>
@@ -483,7 +550,7 @@
             <div class="country-grid">
               <article class="country eu"><h3 class="country-name"><svg class="flag" aria-hidden="true"><use href="#flag-eu"/></svg>European Union</h3><p><a href="https://single-market-economy.ec.europa.eu/access-finance/investeu/investeu-fund-sme-window_en" target="_blank" rel="noopener">InvestEU / EIF</a> · SME financing guarantees</p></article>
               <article class="country"><h3 class="country-name"><svg class="flag" aria-hidden="true"><use href="#flag-de"/></svg>Germany</h3><p><a href="https://www.kfw.de/inlandsfoerderung/Unternehmen/Gr%C3%BCndung-und-Nachfolge/F%C3%B6rderprodukte/ERP-F%C3%B6rderkredit-Gr%C3%BCndung-und-Nachfolge-(077)/" target="_blank" rel="noopener">KfW 077 / 067</a> · <a href="https://www.lfa.de/website/de/foerderangebote/gruendung-wachstum/index.php" target="_blank" rel="noopener">LfA</a><br>Succession and start-up financing</p></article>
-              <article class="country"><h3 class="country-name"><svg class="flag" aria-hidden="true"><use href="#flag-fr"/></svg>France</h3><p><a href="https://www.bpifrance.fr/nos-priorites/le-plan-transmission-pme-eti" target="_blank" rel="noopener">Bpifrance Transmission</a><br>Acquisition loans and guarantees</p></article>
+              <article class="country"><h3 class="country-name"><svg class="flag" aria-hidden="true"><use href="#flag-fr"/></svg>France</h3><p><a href="https://bpifrance-creation.fr/project-finance/fiche/1167132" target="_blank" rel="noopener">Bpifrance Transmission</a><br>Acquisition loans and guarantees</p></article>
               <article class="country"><h3 class="country-name"><svg class="flag" aria-hidden="true"><use href="#flag-at"/></svg>Austria</h3><p><a href="https://www.aws.at/aws-garantie/" target="_blank" rel="noopener">aws Guarantee</a> · <a href="https://www.aws.at/aws-erp-kredit/" target="_blank" rel="noopener">ERP Credit</a><br>Takeover financing and public guarantees</p></article>
               <article class="country"><h3 class="country-name"><svg class="flag" aria-hidden="true"><use href="#flag-it"/></svg>Italy</h3><p><a href="https://www.invitalia.it/incentivi-e-strumenti/fondo-salvaguardia-imprese" target="_blank" rel="noopener">Invitalia</a> · <a href="https://www.mcc.it/primopiano/notizie/prorogate-per-il-2026-le-modalita-di-funzionamento-del-fondo-di-garanzia/" target="_blank" rel="noopener">Fondo di Garanzia</a><br>Selective turnaround co-investment and investment guarantees</p></article>
             </div>
@@ -497,17 +564,17 @@
       <div class="container">
         <div class="philosophy-intro">
           <div><p class="eyebrow">Our philosophy</p><h2 id="perspective-title">Preserving value. Building competitiveness.</h2></div>
-          <p class="section-lead">We believe long-term ownership can build a more competitive Europe through financial strength, Single Market opportunities and industrial–startup synergies.</p>
+          <p class="section-lead">We believe Europe's industrial future depends on combining established know-how, entrepreneurial innovation and financial discipline.</p>
         </div>
         <div class="value-grid">
           <article class="value-column">
             <div class="pillar-strategy">
               <div class="pillar-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5h18M5 16l5-6 4 3 6-8m-5 0h5v5"/></svg><span class="pillar-number">01</span></div>
-              <h3>Financial performance</h3><p class="pillar-description">Build financially resilient and competitive businesses.</p>
+              <h3>Financial performance</h3><p class="pillar-description">Build resilient, profitable businesses capable of financing their own development.</p>
               <ul><li>Cash flow and working capital</li><li>Operational efficiency and profitable growth</li><li>Capital discipline</li></ul>
             </div>
             <div class="pillar-evidence">
-              <p class="eyebrow">Why it matters · 2024</p><strong class="stat">52%</strong><p>of EU companies reported difficulties due to late payments.</p>
+              <p class="eyebrow">Why it matters · 2024</p><strong class="stat">52%</strong><p>of surveyed EU enterprises reported difficulties due to late payments in the preceding six months.</p>
               <div class="pillar-countries" aria-label="Companies reporting late-payment difficulties by country">
                 <div><svg class="flag" aria-hidden="true"><use href="#flag-de"/></svg>Germany <b>43%</b></div><div><svg class="flag" aria-hidden="true"><use href="#flag-fr"/></svg>France <b>64%</b></div>
                 <div><svg class="flag" aria-hidden="true"><use href="#flag-at"/></svg>Austria <b>45%</b></div><div><svg class="flag" aria-hidden="true"><use href="#flag-it"/></svg>Italy <b>48%</b></div>
@@ -519,31 +586,28 @@
           <article class="value-column">
             <div class="pillar-strategy">
               <div class="pillar-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7h14M5 17h14"/></svg><span class="pillar-number">02</span></div>
-              <h3>European market advantage</h3><p class="pillar-description">Develop businesses within Europe's Single Market, leveraging its scale and evolving industrial policy.</p>
-              <ul><li>European market development</li><li>Cross-border commercial partnerships</li><li>Emerging opportunities for European suppliers</li></ul>
+              <h3>Single Market &amp; European sovereignty</h3><p class="pillar-description">Grow within an integrated Europe, leveraging its industrial policy and available investment instruments.</p>
+              <ul><li>Cross-border market development</li><li>European capital and financing instruments</li><li>Resilient European supply chains</li></ul>
             </div>
             <div class="pillar-evidence">
-              <p class="eyebrow">Why it matters · Single Market</p><strong class="stat">450m</strong><p>people in Europe's Single Market.</p><a class="source" href="https://single-market-economy.ec.europa.eu/single-market/strategy_en" target="_blank" rel="noopener">European Commission · Single Market Strategy</a>
-              <div class="pillar-secondary"><strong>SMEs in intra-EU goods exports</strong><p>Share of exporters and export value, 2024.</p>
-                <div class="pillar-comparison"><div><span>Exporting enterprises <b>97.1%</b></span><i style="--bar:97.1%" aria-hidden="true"></i></div><div><span>Export value <b>39.4%</b></span><i style="--bar:39.4%" aria-hidden="true"></i></div></div>
-                <a class="source" href="https://ec.europa.eu/eurostat/statistics-explained/index.php?title=International_trade_in_goods_by_enterprise_characteristics" target="_blank" rel="noopener">Eurostat · Trade by enterprise characteristics</a>
+              <p class="eyebrow">Why it matters · Single Market</p><strong class="stat">450m</strong><p>people and 26 million businesses in the EU's Single Market.</p><a class="source" href="https://single-market-economy.ec.europa.eu/single-market/strategy_en" target="_blank" rel="noopener">European Commission · Single Market Strategy</a>
+              <div class="pillar-secondary"><strong>234 business-transfer measures</strong><p>Reported as implemented in a 2024 EU assessment (21 responding countries), including:</p>
+                <div class="pillar-comparison"><div><span>Financial measures <b>37</b></span></div><div><span>Fiscal measures <b>47</b></span></div></div>
+                <a class="source" href="https://data.consilium.europa.eu/doc/document/ST-15453-2024-INIT/en/pdf#page=10" target="_blank" rel="noopener">SME Envoys Network · 2024 report, p. 10</a>
               </div>
+              <div class="pillar-secondary"><strong>150,594 SMEs</strong><p>Supported by InvestEU as reported in June 2026, across eligible financing activities.</p><a class="source" href="https://ec.europa.eu/newsroom/growth/items/945302/en" target="_blank" rel="noopener">European Commission · InvestEU implementation</a></div>
             </div>
           </article>
           <article class="value-column">
             <div class="pillar-strategy">
               <div class="pillar-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V9m18 10V9M3 11c4-5 14-5 18 0M3 14h18M8 8v6m8-6v6M1.5 19h4m13 0h4"/></svg><span class="pillar-number">03</span></div>
-              <h3>Industrial–startup synergies</h3><p class="pillar-description">Connect established businesses with Europe's deep-tech and hardware startup ecosystem.</p>
-              <ul><li>New customer and supplier relationships</li><li>Technology and industrial partnerships</li><li>Selective investment and co-investment opportunities</li></ul>
+              <h3>Industrial–startup synergies</h3><p class="pillar-description">Turn complementary industrial and technological capabilities into commercially viable collaboration.</p>
+              <ul><li>New customer and supplier relationships</li><li>Industrial pilots and technology validation</li><li>Joint development and commercial partnerships</li><li>Selective technology investments</li></ul>
             </div>
             <div class="pillar-evidence">
-              <p class="eyebrow">Why it matters · 2025</p><strong class="stat">17% vs 55%</strong><p>AI adoption among small (10–49 employees) vs large (250+) EU enterprises.</p>
-              <div class="pillar-countries" aria-label="AI adoption by country, small versus large enterprises">
-                <div><svg class="flag" aria-hidden="true"><use href="#flag-de"/></svg>Germany <b>23.1 / 57.0%</b></div><div><svg class="flag" aria-hidden="true"><use href="#flag-fr"/></svg>France <b>15.0 / 58.0%</b></div>
-                <div><svg class="flag" aria-hidden="true"><use href="#flag-at"/></svg>Austria <b>26.2 / 68.3%</b></div><div><svg class="flag" aria-hidden="true"><use href="#flag-it"/></svg>Italy <b>14.2 / 53.1%</b></div>
-              </div>
-              <a class="source" href="https://ec.europa.eu/eurostat/documents/7870049/23260410/KS-01-26-009-EN-N.pdf/37d063cb-28cf-3b4e-91f3-c3784c970842#page=21" target="_blank" rel="noopener">Eurostat · Digitalisation in Europe 2026</a>
-              <div class="pillar-secondary"><strong>32%</strong><p>of European venture capital funding went to deep tech in 2025 — an opportunity for industrial SMEs to contribute manufacturing capacity and know-how.</p><a class="source" href="https://dealroom.co/reports/the-european-deep-tech-report-2026/" target="_blank" rel="noopener">Dealroom · European Deep Tech Report 2026</a></div>
+              <p class="eyebrow">Why it matters · 2025</p><strong class="stat">32%</strong><p>of European venture capital funding went to deep tech.</p><a class="source" href="https://dealroom.co/reports/the-european-deep-tech-report-2026/" target="_blank" rel="noopener">Dealroom · European Deep Tech Report 2026</a>
+              <div class="pillar-secondary"><strong>From research to market</strong><p>Deep-tech ventures face long, uncertain development cycles and industrialisation challenges.</p><a class="source" href="https://eic.ec.europa.eu/eic-frequently-asked-questions/faqs-eic-pre-accelerator_en" target="_blank" rel="noopener">European Innovation Council · Deep-tech characteristics</a></div>
+              <div class="pillar-secondary"><strong>Real-world validation</strong><p>Access to industrial expertise, pilot lines and testing facilities can reduce uncertainty and help bring innovations to market faster.</p><a class="source" href="https://research-and-innovation.ec.europa.eu/research-area/industrial-research-and-innovation/technology-infrastructures_en" target="_blank" rel="noopener">European Commission · Technology infrastructures</a></div>
             </div>
           </article>
         </div>
@@ -553,26 +617,28 @@
     <section id="focus" class="section" aria-labelledby="focus-title">
       <div class="container">
         <p class="eyebrow">Our investment focus</p>
-        <h2 id="focus-title">Businesses with a strong foundation and room to grow.</h2>
+        <h2 id="focus-title">Acquiring industrial capabilities with future relevance.</h2>
         <h3 class="focus-subheading">What we look for</h3>
         <div class="focus-profile">
-          <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 17v-6h4v6m2 0V7h4v10m2 0V3h4v14"/></svg><h4>Proven business fundamentals</h4><p>Established customers, products and market demand.</p></article>
-          <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 4 4 5 1-2 5 1 5-5 1-3 3-3-3-5-1 1-5-2-5 5-1zM9 12l2 2 4-4"/></svg><h4>Distinctive capabilities</h4><p>Technical expertise, manufacturing capacity or valuable heritage.</p></article>
-          <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V9m18 10V9M3 11c4-5 14-5 18 0M3 14h18M8 8v6m8-6v6M1.5 19h4m13 0h4"/></svg><h4>Development potential</h4><p>A clear path to growth or efficiency, with potential deep-tech or hardware startup customers or partners already in mind.</p></article>
+          <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 17v-6h4v6m2 0V7h4v10m2 0V3h4v14"/></svg><h4>Commercial fundamentals</h4><ul><li>Existing revenue and active customers.</li><li>Proven demand and a viable underlying business.</li><li>Potential for sustainable profitability, including turnarounds.</li></ul></article>
+          <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 4 4 5 1-2 5 1 5-5 1-3 3-3-3-5-1 1-5-2-5 5-1zM9 12l2 2 4-4"/></svg><h4>Established industrial capabilities</h4><ul><li>Production facilities and specialised equipment.</li><li>Skilled teams and technical expertise.</li><li>Proprietary products, processes or recognised brands.</li></ul></article>
+          <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V9m18 10V9M3 11c4-5 14-5 18 0M3 14h18M8 8v6m8-6v6M1.5 19h4m13 0h4"/></svg><h4>Identifiable development potential</h4><ul><li>Measurable margin and cash flow improvement.</li><li>New customers and European markets.</li><li>Potential startup customers, industrial pilots and technology partnerships in energy and industrial modernisation.</li></ul></article>
         </div>
-        <h3 class="focus-subheading">Where we look</h3>
-        <div class="focus-grid four focus-sectors">
-          <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l6 3V6l6 4V3h4v18zM7 17h2m3 0h2m3 0h2"/></svg><h4>Precision manufacturing</h4><p>CNC machining, metalworking and specialist components.</p></article>
-          <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 17V7h12v10M9 7V3h6v4M9 12h6m-3-3v6"/></svg><h4>Industrial technology</h4><p>Machinery, tooling and industrial automation.</p></article>
-          <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 8 9-5 9 5v8l-9 5-9-5V8Zm0 0 9 5 9-5m-9 5v8"/></svg><h4>Specialist B2B</h4><p>Technical products, industrial services and distribution.</p></article>
-          <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8v3h18V8L12 3ZM5 11v9m5-9v9m4-9v9m5-9v9M3 21h18"/></svg><h4>Heritage businesses</h4><p>Established brands and specialised craftsmanship.</p></article>
+        <h3 class="focus-subheading">Target industries</h3>
+        <div class="focus-grid six focus-sectors">
+          <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l6 3V6l6 4V3h4v18zM7 17h2m3 0h2m3 0h2"/></svg><h4>Precision manufacturing</h4><p>CNC machining, sheet metal fabrication, precision components.</p></article>
+          <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 17V7h12v10M9 7V3h6v4M9 12h6m-3-3v6"/></svg><h4>Machinery &amp; equipment</h4><p>Machine tools and production equipment.</p></article>
+          <article><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M6 15h3l3-6 3 6h3M8 20v2m8-2v2"/></svg><h4>Industrial automation</h4><p>Factory automation and process monitoring.</p></article>
+          <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 5 13h6l-1 9 9-12h-7z"/></svg><h4>Electrical &amp; energy systems</h4><p>Electrification and industrial energy management.</p></article>
+          <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 8 9-5 9 5v8l-9 5-9-5V8Zm0 0 9 5 9-5m-9 5v8"/></svg><h4>Industrial services</h4><p>Testing, metrology, maintenance and engineering services.</p></article>
+          <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8v3h18V8L12 3ZM5 11v9m5-9v9m4-9v9m5-9v9M3 21h18"/></svg><h4>Heritage manufacturing</h4><p>Established product brands, specialist craftsmanship and traditional manufacturing.</p></article>
         </div>
-        <h3 class="focus-subheading">Investment criteria</h3>
+        <h3 class="focus-subheading">Acquisition mandate</h3>
         <dl class="mandate-criteria">
-          <div><dt>Situations</dt><dd>Succession, strategic divestment, transformation.</dd></div>
-          <div><dt>Ownership</dt><dd>Control preferred; selective minority investments.</dd></div>
-          <div><dt>Horizon</dt><dd>Long-term ownership.</dd></div>
-          <div><dt>Geography</dt><dd>Germany, France, Austria and Italy; selective opportunities elsewhere in Europe.</dd></div>
+          <div><dt>Situations</dt><dd>Owner succession, corporate carve-outs, business turnaround.</dd></div>
+          <div><dt>Ownership</dt><dd>Controlling interests preferred; selective minority investments.</dd></div>
+          <div><dt>Investment horizon</dt><dd>Long-term ownership.</dd></div>
+          <div><dt>Priority markets</dt><dd>Germany, France, Austria and Italy; selective opportunities elsewhere in Europe.</dd></div>
         </dl>
       </div>
     </section>
@@ -581,22 +647,31 @@
       <div class="container">
         <p class="eyebrow">Our framework</p>
         <h2 id="approach-title">From succession to renewed competitiveness.</h2>
+        <div class="validation-panel" aria-labelledby="validation-title">
+          <p class="eyebrow">Our assessment approach</p>
+          <h3 id="validation-title">Two perspectives. One investment case.</h3>
+          <div class="validation-inputs"><div><strong>Established business</strong><p>Financial viability, commercial position and industrial capabilities.</p></div><div><strong>Startup ecosystem</strong><p>Founder conversations, market needs and opportunities in clean energy and industrial modernisation.</p></div></div>
+          <svg class="validation-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-6-6 6 6 6-6"/></svg>
+          <div class="validation-result"><strong>Validate the fit before acquisition</strong><p>Potential customers, feasible pilots, partnerships and a credible financial case.</p></div>
+          <p class="validation-gate">We assess collaboration opportunities alongside the existing business case. Further commitments depend on diligence, readiness and a viable commercial agreement.</p>
+        </div>
         <ol class="framework" role="list">
-          <li><span class="step" aria-hidden="true">01</span><h3>Identify</h3><p>Find succession, divestment and transformation opportunities with valuable industrial know-how.</p></li>
-          <li><span class="step" aria-hidden="true">02</span><h3>Evaluate</h3><p>Assess financial fundamentals, Single Market opportunities and commercial, technology and investment synergies with startups.</p></li>
-          <li class="highlight"><span class="step" aria-hidden="true">03</span><h3>Structure</h3><p>Mobilise aligned European capital and leverage eligible incentives, acquisition loans, guarantees and seller financing.</p></li>
-          <li><span class="step" aria-hidden="true">04</span><h3>Take ownership</h3><p>Support continuity, retain expertise and assume entrepreneurial responsibility alongside management.</p></li>
-          <li class="highlight"><span class="step" aria-hidden="true">05</span><h3>Develop</h3><p>Strengthen cash flow, margins and revenue. Grow within Europe and build commercial, technology and investment partnerships with startups.</p></li>
+          <li><span class="step" aria-hidden="true">01</span><h3>Identify</h3><p>Research acquisition opportunities and the evolving needs of the startup ecosystem.</p></li>
+          <li class="highlight"><span class="step" aria-hidden="true">02</span><h3>Validate</h3><p>Assess financial viability, industrial capabilities and potential customers, pilots and partnerships.</p></li>
+          <li class="highlight"><span class="step" aria-hidden="true">03</span><h3>Structure</h3><p>Combine European capital, eligible incentives, acquisition loans, guarantees and seller financing.</p></li>
+          <li><span class="step" aria-hidden="true">04</span><h3>Take ownership</h3><p>Preserve existing operations, customer relationships and industrial know-how.</p></li>
+          <li class="highlight"><span class="step" aria-hidden="true">05</span><h3>Develop</h3><p>Improve financial performance and pursue validated commercial and technology opportunities.</p></li>
         </ol>
         <div class="framework-example">
-          <div class="synergy-intro"><div><p class="eyebrow">Illustrative case · Precision manufacturing</p><h3>Industrial know-how meets entrepreneurial innovation.</h3></div><p>Consider an established CNC manufacturer and Europe's deep-tech and hardware startups. We see three complementary ways to create value.</p></div>
+          <div class="synergy-intro"><div><p class="eyebrow">Illustrative case · Precision manufacturing</p><h3>Industrial know-how meets entrepreneurial innovation.</h3></div><p>Four ways an established manufacturer could collaborate with startups in clean energy and industrial modernisation.</p></div>
           <div class="synergy-grid">
-            <article class="synergy-path"><div class="synergy-direction">Industry <svg viewBox="0 0 24 24" aria-label="to"><path d="M4 12h16m-6-6 6 6-6 6"/></svg> Startups</div><h4>New revenue</h4><p>Produce prototypes and precision components for hardware startups, opening new customer relationships.</p></article>
-            <article class="synergy-path"><div class="synergy-direction">Startups <svg viewBox="0 0 24 24" aria-label="to"><path d="M4 12h16m-6-6 6 6-6 6"/></svg> Industry</div><h4>Higher efficiency</h4><p>Integrate machine vision or automation from technology partners to improve quality, productivity and costs.</p></article>
-            <article class="synergy-path"><div class="synergy-direction">Industry <svg viewBox="0 0 24 24" aria-label="and"><path d="M12 5v14M5 12h14"/></svg> Startups</div><h4>Shared growth</h4><p>Co-develop products or selectively co-invest in complementary technologies where the business case supports it.</p></article>
+            <article class="synergy-path"><div class="synergy-direction">Industry <svg viewBox="0 0 24 24" aria-label="to"><path d="M4 12h16m-6-6 6 6-6 6"/></svg> Startups</div><h4>New revenue</h4><p>Provide manufacturing services for clean-energy equipment.</p></article>
+            <article class="synergy-path"><div class="synergy-direction">Industry <svg viewBox="0 0 24 24" aria-label="and"><path d="M12 5v14M5 12h14"/></svg> Startups</div><h4>Industrial pilots</h4><p>Evaluate energy-efficiency and factory-modernisation technologies in a real operating environment.</p></article>
+            <article class="synergy-path"><div class="synergy-direction">Startups <svg viewBox="0 0 24 24" aria-label="to"><path d="M4 12h16m-6-6 6 6-6 6"/></svg> Industry</div><h4>Higher efficiency</h4><p>Adopt machine vision and automation to improve productivity, quality and costs.</p></article>
+            <article class="synergy-path"><div class="synergy-direction">Industry <svg viewBox="0 0 24 24" aria-label="and"><path d="M12 5v14M5 12h14"/></svg> Startups</div><h4>Shared growth</h4><p>Co-develop products and selectively co-invest in complementary technologies.</p></article>
           </div>
         </div>
-        <div class="report-panel" id="report"><div><p class="eyebrow">M&amp;N Research · December 2026</p><h3>The European succession opportunity.</h3><p>A one-page research brief on the succession challenge, European policy, financing instruments and the role of entrepreneurial ownership.</p></div><a class="download" href="output/pdf/european-succession-opportunity.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download report (PDF)</a></div>
+        <div class="report-panel" id="report"><div><p class="eyebrow">M&amp;N Research · December 2026 · 5 pages</p><h3>The European industrial renewal thesis.</h3><p>An evidence-led investor report on business succession, industrial innovation and long-term entrepreneurial ownership.</p></div><a class="download" href="output/pdf/european-industrial-renewal-investment-thesis.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download investor report (PDF)</a></div>
       </div>
     </section>
 
@@ -621,7 +696,7 @@
             <ul>
               <li>Commercial strategy and revenue growth</li>
               <li>Financial strategy and European market development</li>
-              <li>Startup ecosystem development and industrial synergies</li>
+              <li>Startup founder relationships, commercial assessment and synergy research</li>
             </ul>
           </article>
           <article class="partner">
