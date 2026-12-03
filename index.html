@@ -131,16 +131,17 @@
     .focus-grid svg { width: 2rem; height: 2rem; margin-bottom: .85rem; }
     .focus-grid p { margin-top: .8rem; color: var(--color-muted); font-size: 1rem; }
     #approach { background: var(--color-surface-2); border-block: 1px solid var(--line); }
-    .framework { list-style: none; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); padding: 0; margin: 2.3rem 0 0; }
-    .framework li { position: relative; padding-right: clamp(1rem, 2vw, 2rem); }
-    .framework li:last-child { padding-right: 0; }
-    .framework li:not(:last-child)::before { content: ''; position: absolute; top: .99rem; left: 2.1rem; right: 0; height: 1px; background: #aec2e6; }
-    .step { display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid #93aed6; border-radius: 50%; color: var(--color-primary); font: .77rem/1 ui-monospace, monospace; }
-    .framework h3, .partner h3 { font-size: clamp(1.3rem, 1.9vw, 1.62rem); line-height: 1.15; letter-spacing: -.035em; }
-    .framework h3 { margin: 1.15rem 0 .65rem; }
-    .framework p { color: var(--color-muted); font-size: 1rem; line-height: 1.5; }
-    .framework .community-step .step { background: var(--color-primary); border-color: var(--color-primary); color: white; }
-    .framework .community-step h3 { color: var(--color-primary); }
+    .framework { list-style: none; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); padding: 0; margin: 2.2rem 0 0; border-top: 2px solid var(--color-primary); border-bottom: 1px solid var(--line); background: white; }
+    .framework li { position: relative; padding: 1.1rem clamp(.8rem,1.3vw,1.35rem) 1.25rem; min-width: 0; }
+    .framework li + li { border-left: 1px solid var(--line); }
+    .step-meta { display: flex; align-items: center; justify-content: space-between; gap: .5rem; color: var(--color-primary); margin-bottom: .85rem; }
+    .step { font-size: 2rem; font-weight: 600; letter-spacing: -.07em; font-variant-numeric: tabular-nums; line-height: 1; }
+    .step-meta svg, .validation-icon { width: 1.65rem; height: 1.65rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+    .framework h3 { font-size: clamp(1.08rem,1.6vw,1.35rem); line-height: 1.17; letter-spacing: -.035em; margin: 0 0 .5rem; text-wrap: wrap; }
+    .partner h3 { font-size: clamp(1.3rem, 1.9vw, 1.62rem); line-height: 1.15; letter-spacing: -.035em; }
+    .framework p { color: var(--color-muted); font-size: 1rem; line-height: 1.45; }
+    .framework .highlight { background: var(--color-primary); color: white; border-left-color: var(--color-primary); }
+    .framework .highlight .step-meta, .framework .highlight p { color: #e4ecff; }
     #outlook { background: var(--color-dark); color: #fff; }
     #outlook .eyebrow { color: #b2cbff; }
     #outlook h2 { max-width: 14em; }
@@ -293,8 +294,6 @@
     .mandate-criteria dd { color: var(--color-muted); margin: 0; font-size: .95rem; line-height: 1.45; }
     @media (max-width: 55rem) { .focus-layout { grid-template-columns: 1fr; gap: 1.5rem; } .mandate-criteria { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 35rem) { .mandate-criteria { grid-template-columns: 1fr; gap: .9rem; } .mandate-criteria > div + div { border-top: 1px solid var(--line); padding-top: .9rem; } }
-    .framework .highlight .step { background:var(--color-primary); border-color:var(--color-primary); color:#fff; }
-    .framework .highlight h3 { color:var(--color-primary); }
     .framework-example { margin-top: 2.5rem; border-top: 3px solid var(--color-primary); background: var(--color-bg); padding: clamp(1.3rem,3.8vw,2.4rem); }
     .synergy-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: end; }
     .framework-example h3 { font-size: clamp(1.55rem,2.6vw,2.2rem); }
@@ -311,19 +310,35 @@
     .contact-topics li::marker { color: var(--color-primary); }
     @media (max-width: 55rem) { .aligned-grid { grid-template-columns: 1fr; gap: 1.15rem; } }
     .synergy-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1.5rem; margin-top: 1.7rem; }
-    .validation-panel { margin-top: 2rem; padding: clamp(1.2rem,3vw,2rem); background: white; border-top: 2px solid var(--color-primary); }
-    .validation-panel h3 { font-size: clamp(1.3rem,2vw,1.65rem); margin-bottom: .8rem; }
-    .validation-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .validation-inputs > div { background: var(--color-surface-2); padding: 1rem; }
-    .validation-inputs strong { display: block; color: var(--color-primary); font-size: 1rem; margin-bottom: .25rem; }
-    .validation-inputs p, .validation-result p { font-size: .95rem; line-height: 1.5; color: var(--color-muted); }
-    .validation-arrow { display: block; width: 2rem; height: 1.8rem; margin: .4rem auto; stroke: var(--color-primary); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-    .validation-result { border: 1px solid var(--line); padding: 1rem; text-align: center; }
-    .validation-result strong { display: block; margin-bottom: .25rem; color: var(--color-primary); }
-    .validation-panel .validation-gate { margin-top: .9rem; color: var(--color-muted); font-size: .9rem; }
-    @media (max-width: 44rem) { .validation-inputs { grid-template-columns: 1fr; } }
+    .approach-overview { display: grid; grid-template-columns: minmax(0,.4fr) minmax(0,.6fr); align-items: center; gap: clamp(1.75rem,4vw,3.5rem); }
+    .approach-intro h3 { font-size: clamp(1.25rem,2vw,1.55rem); margin: 1.35rem 0 .55rem; text-wrap: wrap; }
+    .approach-intro > p:not(.eyebrow) { color: var(--color-muted); font-size: 1rem; line-height: 1.55; }
+    .validation-panel { margin: 0; padding: clamp(1rem,2vw,1.6rem); background: white; border: 1px solid var(--line); border-top: 3px solid var(--color-primary); }
+    .validation-panel .eyebrow { margin-bottom: .85rem; }
+    .validation-inputs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .9rem; }
+    .validation-inputs > div { background: var(--color-surface-2); padding: 1rem; border-top: 2px solid var(--color-primary); }
+    .validation-icon { display: block; color: var(--color-primary); margin-bottom: .55rem; }
+    .validation-inputs strong { display: block; color: var(--color-dark); font-size: 1.06rem; line-height: 1.25; margin-bottom: .35rem; }
+    .validation-inputs p, .validation-result p { font-size: 1rem; line-height: 1.45; color: var(--color-muted); }
+    .validation-merge { position: relative; height: 1.9rem; margin-inline: calc((100% - .9rem) / 4); border-top: 0; }
+    .validation-merge::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 50%; border: solid var(--color-primary); border-width: 0 1.5px 1.5px; }
+    .validation-merge::after { content: ''; position: absolute; top: 50%; bottom: 0; left: 50%; border-left: 1.5px solid var(--color-primary); }
+    .validation-result { background: var(--color-dark); color: white; padding: 1rem 1.15rem; text-align: center; }
+    .validation-result strong { display: block; margin-bottom: .3rem; font-size: 1.12rem; line-height: 1.3; }
+    .validation-result p { color: #dce7f7; }
+    .validation-panel figcaption { margin-top: .65rem; font-size: .8rem; color: var(--color-muted); line-height: 1.4; }
+    @media (max-width: 60rem) {
+      .approach-overview { grid-template-columns: 1fr; gap: 1.4rem; }
+      .framework { grid-template-columns: 1fr; border-top: 2px solid var(--color-primary); }
+      .framework li, .framework li:last-child { display: grid; grid-template-columns: 2.1rem minmax(0,1fr); column-gap: 1rem; padding: 1rem; }
+      .framework li + li { border-left: 0; border-top: 1px solid var(--line); }
+      .step-meta { grid-row: 1 / 3; flex-direction: column; justify-content: flex-start; gap: .6rem; margin: 0; }
+      .framework h3 { grid-column: 2; margin-bottom: .35rem; }
+      .framework p { grid-column: 2; }
+    }
+    @media (max-width: 27rem) { .validation-inputs { gap: .55rem; } .validation-inputs > div { padding: .8rem; } .validation-merge { margin-inline: calc((100% - .55rem) / 4); } }
     .synergy-path { border-top: 1px solid var(--line); padding-top: 1rem; }
-    .synergy-direction { display: flex; align-items: center; gap: .45rem; color: var(--color-primary); font-size: .78rem; font-weight: 650; letter-spacing: .035em; text-transform: uppercase; margin-bottom: .8rem; }
+    .synergy-direction { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; color: var(--color-primary); font-size: .78rem; font-weight: 650; letter-spacing: .035em; text-transform: uppercase; margin-bottom: .8rem; }
     .synergy-direction svg { width: 1.35rem; height: 1.35rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
     .synergy-path h4 { font-size: 1.16rem; line-height: 1.2; margin: 0 0 .45rem; letter-spacing: -.025em; }
     @media (max-width: 55rem) { .synergy-intro, .synergy-grid { grid-template-columns: 1fr; gap: 1rem; } .synergy-grid { margin-top: 1.3rem; } }
@@ -382,13 +397,6 @@
       .opportunity-grid, .focus-grid.four { grid-template-columns:repeat(2,minmax(0,1fr)); }
       .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .funding-layout { grid-template-columns:1fr; }
-      .framework { grid-template-columns: 1fr; gap: 0; }
-      .framework li, .framework li:last-child { padding: 0 0 1.5rem 3rem; }
-      .framework li:last-child { padding-bottom: 0; }
-      .step { position: absolute; top: 0; left: 0; }
-      .framework li:not(:last-child)::before { top: 2rem; bottom: 0; left: calc(1rem - .5px); height: auto; width: 1px; }
-      .framework h3 { margin: 0 0 .3rem; padding-top: .17rem; }
-      .framework p { max-width: 41rem; }
     }
     @media (max-width: 44rem) {
       .nav-brand img { width: clamp(11.25rem, 52vw, 15rem); }
@@ -514,7 +522,7 @@
         <figure class="thesis-diagram" aria-labelledby="thesis-diagram-title">
           <p class="eyebrow">The M&amp;N investment thesis</p>
           <h3 id="thesis-diagram-title">Capital meets industrial capability.</h3>
-          <p>Deep-tech innovation needs more than capital: it needs expertise and real operating environments. Across civilian commercial applications, from energy management to industrial productivity and environmental technologies, collaboration can create new value for established businesses and startups alike.</p>
+          <p>Deep-tech innovation needs more than capital: it needs expertise and real operating environments. In energy management, industrial productivity and environmental technologies, collaboration can create new value for established businesses and deep-tech startups alike.</p>
           <div class="thesis-exchange">
             <div class="thesis-node"><h4>Established European SMEs</h4><p>Production facilities<br>Technical know-how<br>Existing customer relationships</p></div>
             <div class="thesis-flow"><div><strong>Industrial expertise &amp; facilities</strong><svg viewBox="0 0 180 18" aria-hidden="true"><path d="M3 9h172m-7-6 7 6-7 6"/></svg><p>Production, pilots, joint development</p></div><div><strong>Commercial demand &amp; technology</strong><svg viewBox="0 0 180 18" aria-hidden="true"><path d="M177 9H5m7-6-7 6 7 6"/></svg><p>Orders, new solutions, partnerships</p></div></div>
@@ -636,11 +644,11 @@
             <div class="focus-profile">
               <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 17v-6h4v6m2 0V7h4v10m2 0V3h4v14"/></svg><div><h4>Commercial fundamentals</h4><p>Established customers, proven demand, cash generation potential and a viable business case.</p></div></article>
               <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 4 4 5 1-2 5 1 5-5 1-3 3-3-3-5-1 1-5-2-5 5-1zM9 12l2 2 4-4"/></svg><div><h4>Established industrial capabilities</h4><p>Skilled teams, specialised assets and established products, processes or brands.</p></div></article>
-              <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V9m18 10V9M3 11c4-5 14-5 18 0M3 14h18M8 8v6m8-6v6M1.5 19h4m13 0h4"/></svg><div><h4>Development potential</h4><p>Stronger performance, new markets and commercially viable deep-tech partnerships in civilian applications.</p></div></article>
+              <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V9m18 10V9M3 11c4-5 14-5 18 0M3 14h18M8 8v6m8-6v6M1.5 19h4m13 0h4"/></svg><div><h4>Development potential</h4><p>Stronger performance, new markets and viable deep-tech partnerships in clean energy and industrial modernisation.</p></div></article>
             </div>
           </div>
           <div>
-            <h3 class="focus-subheading">Target industries · civilian markets</h3>
+            <h3 class="focus-subheading">Target industries</h3>
             <div class="focus-grid six focus-sectors">
               <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l6 3V6l6 4V3h4v18zM7 17h2m3 0h2m3 0h2"/></svg><div><h4>Precision manufacturing</h4><p>Industrial parts and machining.</p></div></article>
               <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 17V7h12v10M9 7V3h6v4M9 12h6m-3-3v6"/></svg><div><h4>Machinery &amp; equipment</h4><p>Production equipment and machine tools.</p></div></article>
@@ -663,36 +671,44 @@
 
     <section id="approach" class="section" aria-labelledby="approach-title">
       <div class="container">
-        <p class="eyebrow">Our framework</p>
-        <h2 id="approach-title">From succession to renewed competitiveness.</h2>
-        <div class="validation-panel" aria-labelledby="validation-title">
-          <p class="eyebrow">Our assessment approach</p>
-          <h3 id="validation-title">Two perspectives. One investment case.</h3>
-          <div class="validation-inputs"><div><strong>Established European SMEs</strong><p>Financial viability, commercial position and industrial capabilities.</p></div><div><strong>European deep-tech startups</strong><p>Founder conversations, commercial needs and opportunities in civilian industrial applications.</p></div></div>
-          <svg class="validation-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-6-6 6 6 6-6"/></svg>
-          <div class="validation-result"><strong>Validate the fit before acquisition</strong><p>Potential customers, feasible pilots, partnerships and a credible financial case.</p></div>
-          <p class="validation-gate">The underlying business must stand on its own. We assess startup synergies alongside the standalone investment case; commitments depend on diligence and commercial viability.</p>
+        <div class="approach-overview">
+          <div class="approach-intro">
+            <p class="eyebrow">Our framework</p>
+            <h2 id="approach-title">From succession to renewed competitiveness.</h2>
+            <h3>Two perspectives. One investment case.</h3>
+            <p>We assess standalone business viability alongside credible synergies with European deep-tech startups in clean energy and industrial modernisation.</p>
+          </div>
+          <figure class="validation-panel" aria-labelledby="validation-title">
+            <p class="eyebrow" id="validation-title">Our assessment methodology</p>
+            <div class="validation-inputs">
+              <div><svg class="validation-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V10l7-4v5l7-4v5h4v9H3ZM7 16h2m4 0h2m4 0h1"/></svg><strong>Established European SMEs</strong><p>Financial viability, commercial position and industrial capabilities.</p></div>
+              <div><svg class="validation-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4m4-4v4m-4 10v4m4-4v4M3 10h4m-4 4h4m10-4h4m-4 4h4"/><circle cx="12" cy="12" r="1.5"/></svg><strong>European deep-tech startups</strong><p>Commercial needs and collaboration in industrial efficiency and clean energy.</p></div>
+            </div>
+            <div class="validation-merge" aria-hidden="true"></div>
+            <div class="validation-result"><strong>Validate the fit before acquisition</strong><p>Standalone financial viability + credible deep-tech synergies.</p></div>
+            <figcaption>Morety &amp; Nys Partners · Assessment approach. Subject to diligence and commercial viability.</figcaption>
+          </figure>
         </div>
         <ol class="framework" role="list">
-          <li><span class="step" aria-hidden="true">01</span><h3>Identify</h3><p>Research acquisition opportunities and the evolving needs of the startup ecosystem.</p></li>
-          <li class="highlight"><span class="step" aria-hidden="true">02</span><h3>Validate</h3><p>Assess financial viability, industrial capabilities and potential customers, pilots and partnerships.</p></li>
-          <li class="highlight"><span class="step" aria-hidden="true">03</span><h3>Structure</h3><p>Plan our own equity investment, with aligned capital partners and eligible financing where appropriate.</p></li>
-          <li><span class="step" aria-hidden="true">04</span><h3>Take ownership</h3><p>Assume active entrepreneurial responsibility while preserving teams, customer relationships and know-how.</p></li>
-          <li class="highlight"><span class="step" aria-hidden="true">05</span><h3>Develop</h3><p>Improve financial performance and pursue validated commercial and technology opportunities.</p></li>
+          <li><div class="step-meta" aria-hidden="true"><span class="step">01</span><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></div><h3>Source selectively</h3><p>Identify established businesses with relevant industrial capabilities and strong commercial fundamentals.</p></li>
+          <li class="highlight"><div class="step-meta" aria-hidden="true"><span class="step">02</span><svg viewBox="0 0 24 24"><path d="M3 5h4v4H3zM17 5h4v4h-4zM5 9v4h14V9M12 13v6"/><path d="m9 16 3 3 3-3"/></svg></div><h3>Validate the synergies</h3><p>Assess standalone economics and viable synergies with European deep-tech startups in these sectors.</p></li>
+          <li><div class="step-meta" aria-hidden="true"><span class="step">03</span><svg viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5-9-5Zm0 4 9 5 9-5M3 16l9 5 9-5"/></svg></div><h3>Structure the deal</h3><p>Combine our own equity with suitable financing and aligned capital partners where appropriate.</p></li>
+          <li><div class="step-meta" aria-hidden="true"><span class="step">04</span><svg viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 4-4.1 7.5-8 9-3.9-1.5-8-5-8-9V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></svg></div><h3>Take ownership</h3><p>Assume entrepreneurial responsibility while preserving teams, customer relationships and know-how.</p></li>
+          <li><div class="step-meta" aria-hidden="true"><span class="step">05</span><svg viewBox="0 0 24 24"><path d="M3 20h18M5 16v-5m5 5V9m5 7V6m5 10V3M4 8l5-3 5 1 6-4"/></svg></div><h3>Build lasting value</h3><p>Strengthen financial performance and develop viable partnerships with deep-tech startups.</p></li>
         </ol>
         <div class="framework-example">
-          <div class="synergy-intro"><div><p class="eyebrow">Illustrative case · Precision manufacturing</p><h3>Industrial know-how meets entrepreneurial innovation.</h3></div><p>Four ways an established manufacturer could collaborate with startups in clean energy and industrial modernisation.</p></div>
+          <div class="synergy-intro"><div><p class="eyebrow">Illustrative case · Precision manufacturing</p><h3>Industrial know-how meets entrepreneurial innovation.</h3></div><p>Four ways an established manufacturer could collaborate with deep-tech startups in clean energy and industrial modernisation.</p></div>
           <div class="synergy-grid">
-            <article class="synergy-path"><div class="synergy-direction">Industry <svg viewBox="0 0 24 24" aria-label="to"><path d="M4 12h16m-6-6 6 6-6 6"/></svg> Startups</div><h4>New revenue</h4><p>Provide manufacturing services for clean-energy equipment.</p></article>
-            <article class="synergy-path"><div class="synergy-direction">Industry <svg viewBox="0 0 24 24" aria-label="and"><path d="M12 5v14M5 12h14"/></svg> Startups</div><h4>Industrial pilots</h4><p>Evaluate energy-efficiency and factory-modernisation technologies in a real operating environment.</p></article>
-            <article class="synergy-path"><div class="synergy-direction">Startups <svg viewBox="0 0 24 24" aria-label="to"><path d="M4 12h16m-6-6 6 6-6 6"/></svg> Industry</div><h4>Higher efficiency</h4><p>Adopt machine vision and automation to improve productivity, quality and costs.</p></article>
-            <article class="synergy-path"><div class="synergy-direction">Industry <svg viewBox="0 0 24 24" aria-label="and"><path d="M12 5v14M5 12h14"/></svg> Startups</div><h4>Shared growth</h4><p>Co-develop products and selectively co-invest in complementary technologies.</p></article>
+            <article class="synergy-path"><div class="synergy-direction">Industry <svg viewBox="0 0 24 24" aria-label="to"><path d="M4 12h16m-6-6 6 6-6 6"/></svg> Deep tech</div><h4>New revenue</h4><p>Provide manufacturing services for clean-energy equipment.</p></article>
+            <article class="synergy-path"><div class="synergy-direction">Industry <svg viewBox="0 0 24 24" aria-label="and"><path d="M12 5v14M5 12h14"/></svg> Deep tech</div><h4>Industrial pilots</h4><p>Evaluate energy-efficiency and factory-modernisation technologies in a real operating environment.</p></article>
+            <article class="synergy-path"><div class="synergy-direction">Deep tech <svg viewBox="0 0 24 24" aria-label="to"><path d="M4 12h16m-6-6 6 6-6 6"/></svg> Industry</div><h4>Higher efficiency</h4><p>Adopt machine vision and automation to improve productivity, quality and costs.</p></article>
+            <article class="synergy-path"><div class="synergy-direction">Industry <svg viewBox="0 0 24 24" aria-label="and"><path d="M12 5v14M5 12h14"/></svg> Deep tech</div><h4>Shared growth</h4><p>Co-develop products and selectively co-invest in complementary technologies.</p></article>
           </div>
         </div>
         <section class="aligned-partners" aria-labelledby="aligned-partners-title">
           <p class="eyebrow">Shared entrepreneurial conviction</p>
           <h3 id="aligned-partners-title">Ownership first. Shared conviction.</h3>
-          <p>We intend to deploy our own capital and take active ownership of established businesses. We are open to selective co-investment and commercial partnerships where long-term interests align, focused on civilian industrial enterprise.</p>
+          <p>We intend to deploy our own capital and take active ownership of established businesses. We are open to selective co-investment and commercial partnerships in these industrial sectors where long-term interests align.</p>
           <div class="aligned-grid">
             <article><h4>Entrepreneurial investors</h4><p>Former and active SME owners who bring an ownership perspective and business experience.</p></article>
             <article><h4>Family offices &amp; acquisition investors</h4><p>Patient capital and entrepreneurial acquisition experience, including search fund investors.</p></article>
