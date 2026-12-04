@@ -398,8 +398,8 @@ rect(M,482,CW,79,PALE)
 para(M+13,491,"“We believe Europe is stronger when established industry and emerging technology grow together — accelerating innovation, improving quality and building more competitive businesses.”",CW-26,12,15.8,NAVY,BOLD)
 text(M+13,543,"Bruno Morety & Nicolas Nÿs · Founding Partners",9,BODY,MUTED)
 for x,photo,name,role,experience,url in [
-    (M,"bruno-morety.webp","Bruno Morety","Growth Strategy & Ecosystem Development","Strategic finance consultancy founder; five years in BMW Motorrad controlling. Commercial strategy and startup relationships.","https://www.linkedin.com/in/brunomorety"),
-    (RIGHT,"nicolas-nys.webp","Nicolas Nÿs","Financial Strategy & Efficiency","BMW Group since 2017; European sales and marketing controlling. Cash flow, margin improvement and capital discipline.","https://www.linkedin.com/in/nicolasnys19")
+    (M,"bruno-morety.webp","Bruno Morety","Commercial Finance & Growth","Service-business co-founder; deep-tech finance consultancy founder; 5 years at BMW Motorrad. Revenue forecasting and pricing.","https://www.linkedin.com/in/brunomorety"),
+    (RIGHT,"nicolas-nys.webp","Nicolas Nÿs","Financial Performance & Efficiency","9+ years at BMW Group in France and Germany. European market controlling; profitability, cash flow and cost discipline.","https://www.linkedin.com/in/nicolasnys19")
 ]:
     picture(photo,x,578,61,73,True)
     tx=x+71
