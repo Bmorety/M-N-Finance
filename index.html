@@ -180,8 +180,10 @@
     .partner li::marker { color: var(--color-primary); }
     .footer { background: var(--color-dark); border-top: 1px solid #35495e; }
     .footer-inner { gap: 1rem 2rem; flex-wrap: wrap; padding-block: 1.75rem; color: #b6c4d6; font-size: .88rem; }
-    .footer .email { color: #b2cbff; }
-    .footer .email:hover { color: #fff; }
+    .footer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.8rem; }
+    .footer-actions a { display: inline-flex; align-items: center; gap: .4rem; color: #b2cbff; text-underline-offset: .22em; }
+    .footer-actions a:hover { color: #fff; }
+    .footer-actions svg { width: 1rem; height: 1rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
     .section-lead { max-width: 46rem; margin-top: 1rem; color: var(--color-muted); }
     .metrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(1.1rem,3vw,2.5rem); margin-top: 2.4rem; }
     .metric { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; border-top: 2px solid var(--color-primary); padding-top: 1rem; }
@@ -372,7 +374,6 @@
     .contact-links a:hover { color:#fff; }
     .contact-links .email-icon { width:1.35rem; height:1.35rem; }
     .contact-links .linkedin-logo { height:1.3rem; max-width:100%; width:auto; }
-    .footer-email { display:inline-flex; align-items:center; gap:.45rem; }
     .contact-links .profile-link { margin-top:0; }
     @media (max-width: 64rem) {
       .hero-layout { grid-template-columns: 1fr; }
@@ -796,7 +797,10 @@
   <footer class="footer">
     <div class="container footer-inner">
       <span>© 2026 Morety &amp; Nys Partners</span>
-      <a class="email footer-email" href="mailto:moretynys@protonmail.com"><svg class="email-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 6 9 7 9-7"/></svg>moretynys@protonmail.com</a>
+      <nav class="footer-actions" aria-label="Footer navigation">
+        <a href="output/pdf/european-industrial-renewal-investment-thesis.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download investment thesis (PDF)</a>
+        <a href="#hero">Back to top <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></a>
+      </nav>
     </div>
   </footer>
   <script>
