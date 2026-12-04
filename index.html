@@ -366,10 +366,12 @@
     .contact-section .eyebrow { color: #b2cbff; }
     .contact-section .contact-topics { color: #dee6f0; }
     .contact-section .contact-topics li::marker { color: #b2cbff; }
-    .contact-links { display:flex; flex-direction:column; gap:.75rem; align-self:center; font-size:1rem; }
-    .contact-links a { display:inline-flex; align-items:center; gap:.65rem; width:fit-content; max-width:100%; color:#b2cbff; text-underline-offset:.22em; }
+    .contact-links { display:flex; flex-direction:column; gap:.9rem; align-self:center; justify-self:start; width:100%; max-width:27rem; min-width:0; font-size:1rem; }
+    .contact-links a { display:grid; grid-template-columns:1.55rem minmax(0,1fr); align-items:center; gap:.65rem; width:fit-content; max-width:100%; color:#b2cbff; text-underline-offset:.22em; overflow-wrap:anywhere; }
+    .contact-links a:first-child { width:100%; padding-bottom:1rem; border-bottom:1px solid #405064; font-size:clamp(1.05rem,1.55vw,1.3rem); font-weight:650; }
     .contact-links a:hover { color:#fff; }
-    .contact-links .linkedin-logo { height:1.2rem; background:#fff; padding:.1rem; }
+    .contact-links .email-icon { width:1.35rem; height:1.35rem; }
+    .contact-links .linkedin-logo { height:1.3rem; max-width:100%; width:auto; }
     .footer-email { display:inline-flex; align-items:center; gap:.45rem; }
     .contact-links .profile-link { margin-top:0; }
     @media (max-width: 64rem) {
@@ -785,8 +787,8 @@
         <div><p class="eyebrow">Contact</p><h2 id="contact-title">Building the next chapter.</h2><ul class="contact-topics"><li>Business succession and acquisition opportunities</li><li>Potential investment partnerships</li><li>Strategic industrial collaboration</li></ul></div>
         <div class="contact-links">
           <a href="mailto:moretynys@protonmail.com"><svg class="email-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 6 9 7 9-7"/></svg>moretynys@protonmail.com</a>
-          <a href="https://www.linkedin.com/in/brunomorety" target="_blank" rel="noopener" aria-label="Bruno Morety on LinkedIn"><img class="linkedin-logo" src="assets/LI-In-Bug.png" alt="" width="635" height="540">Bruno Morety</a>
-          <a href="https://www.linkedin.com/in/nicolasnys19" target="_blank" rel="noopener" aria-label="Nicolas Nÿs on LinkedIn"><img class="linkedin-logo" src="assets/LI-In-Bug.png" alt="" width="635" height="540">Nicolas Nÿs</a>
+          <a href="https://www.linkedin.com/in/brunomorety" target="_blank" rel="noopener" aria-label="Bruno Morety on LinkedIn"><img class="linkedin-logo" src="assets/InBug-White.png" alt="" width="840" height="779">Bruno Morety</a>
+          <a href="https://www.linkedin.com/in/nicolasnys19" target="_blank" rel="noopener" aria-label="Nicolas Nÿs on LinkedIn"><img class="linkedin-logo" src="assets/InBug-White.png" alt="" width="840" height="779">Nicolas Nÿs</a>
         </div>
       </div>
     </section>
